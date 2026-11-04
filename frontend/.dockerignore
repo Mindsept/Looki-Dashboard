@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+*.log
+tests/
+README.md
+DESIGN_SYSTEM_LOOKI.md
+.gitignore

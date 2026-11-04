@@ -1,0 +1,18 @@
+services:
+  tests:
+    build:
+      context: ./backend
+      target: tests
+    profiles: [tests]
+    environment:
+      PGHOST: db
+      PGUSER: looki
+      PGDATABASE: looki
+      POSTGRES_PASSWORD_FILE: /run/looki-secrets/postgres_password
+      LOOKI_DEMO_MODE: "true"
+      LOOKI_TEST_DATABASES: "true"
+    volumes:
+      - looki_secrets:/run/looki-secrets:ro
+    depends_on:
+      db:
+        condition: service_healthy

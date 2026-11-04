@@ -1,0 +1,2299 @@
+{
+  "referenceDate": "2026-10-08T10:00:00.000Z",
+  "patients": [
+    {
+      "id": "p024",
+      "label": "Patient 024",
+      "initials": "024",
+      "status": "review",
+      "reviewAction": "Séance à préparer",
+      "goals": [
+        {
+          "id": "g024-1",
+          "title": "Rejoindre l’épicerie du quartier",
+          "status": "progress",
+          "observation": "Reprendre le trajet, l’arrivée et le ressenti avec le professionnel."
+        },
+        {
+          "id": "g024-2",
+          "title": "Rejoindre l’arrêt de bus des Jardins",
+          "status": "todo",
+          "observation": "Prévoir un trajet accompagné puis faire décrire les difficultés rencontrées."
+        },
+        {
+          "id": "g024-3",
+          "title": "Rejoindre l’accueil du centre depuis le parvis",
+          "status": "achieved",
+          "observation": "Objectif validé par le professionnel lors de la séance du 29 septembre."
+        }
+      ]
+    },
+    {
+      "id": "p031",
+      "label": "Patient 031",
+      "initials": "031",
+      "status": "active",
+      "goals": [
+        {
+          "id": "g031-1",
+          "title": "Aller au commerce de proximité",
+          "status": "progress",
+          "observation": "Reprendre les étapes du trajet et les aides humaines nécessaires."
+        },
+        {
+          "id": "g031-2",
+          "title": "Trouver l’arrêt de bus pour revenir au centre",
+          "status": "todo",
+          "observation": "Reprendre le parcours interrompu lors de la dernière séance."
+        }
+      ]
+    },
+    {
+      "id": "p042",
+      "label": "Patient 042",
+      "initials": "042",
+      "status": "review",
+      "reviewAction": "Parcours à reprendre",
+      "goals": [
+        {
+          "id": "g042-1",
+          "title": "Rejoindre les commerces de la place des Tilleuls",
+          "status": "progress",
+          "observation": "Comparer la difficulté déclarée et l’aide humaine pendant un prochain essai."
+        },
+        {
+          "id": "g042-2",
+          "title": "Rentrer au domicile depuis la place",
+          "status": "progress",
+          "observation": "Reprendre le retour au lieu connu et le ressenti à l’arrivée."
+        },
+        {
+          "id": "g042-3",
+          "title": "Rejoindre l’accueil du centre",
+          "status": "achieved",
+          "observation": "Objectif validé par le professionnel pendant la séance du 25 septembre."
+        }
+      ]
+    },
+    {
+      "id": "p057",
+      "label": "Patient 057",
+      "initials": "057",
+      "status": "review",
+      "reviewAction": "Compte rendu à compléter",
+      "goals": [
+        {
+          "id": "g057-1",
+          "title": "Aller de l’accueil à la salle d’activité",
+          "status": "progress",
+          "observation": "Compléter l’observation de la séance du 6 octobre."
+        },
+        {
+          "id": "g057-2",
+          "title": "Rentrer au lieu de vie par le trajet familier",
+          "status": "todo",
+          "observation": "Prévoir un essai accompagné et recueillir le ressenti à l’arrivée."
+        }
+      ]
+    },
+    {
+      "id": "p063",
+      "label": "Patient 063",
+      "initials": "063",
+      "status": "active",
+      "goals": [
+        {
+          "id": "g063-1",
+          "title": "Rejoindre la boulangerie du quartier",
+          "status": "progress",
+          "observation": "Faire décrire les étapes du trajet et la confiance ressentie."
+        },
+        {
+          "id": "g063-2",
+          "title": "Rejoindre l’accueil du centre",
+          "status": "achieved",
+          "observation": "Objectif validé en séance le 5 octobre."
+        },
+        {
+          "id": "g063-3",
+          "title": "Rejoindre l’arrêt de bus du quartier",
+          "status": "todo",
+          "observation": "Préparer un trajet accompagné, puis noter l’aide apportée."
+        }
+      ]
+    },
+    {
+      "id": "p078",
+      "label": "Patient 078",
+      "initials": "078",
+      "status": "active",
+      "goals": [
+        {
+          "id": "g078-1",
+          "title": "Rentrer au lieu de vie depuis le centre",
+          "status": "progress",
+          "observation": "Reprendre le trajet et décrire la difficulté au retour."
+        },
+        {
+          "id": "g078-2",
+          "title": "Rejoindre le commerce de proximité",
+          "status": "todo",
+          "observation": "Prévoir un premier parcours accompagné avec un retour sur la confiance déclarée."
+        }
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "id": "jp024-1",
+      "patientId": "p024",
+      "date": "2026-10-08T09:00:00.000Z",
+      "context": "daily",
+      "routeId": "p024-epicerie",
+      "routeName": "Lieu de vie vers l’épicerie",
+      "environment": "familiar",
+      "durationMinutes": 27,
+      "distanceKm": 1.3,
+      "automaticAssistances": 5,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp024-1-e1",
+          "offsetMinutes": 7
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp024-1-e2",
+          "offsetMinutes": 14
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp024-1-e3",
+          "offsetMinutes": 20
+        }
+      ],
+      "location": "Lieu de vie vers l’épicerie (lieu fictif)"
+    },
+    {
+      "id": "jp024-2",
+      "patientId": "p024",
+      "date": "2026-10-06T09:00:00.000Z",
+      "context": "daily",
+      "routeId": "p024-bus",
+      "routeName": "Lieu de vie vers l’arrêt des Jardins",
+      "environment": "new",
+      "durationMinutes": 32,
+      "distanceKm": 1.7,
+      "automaticAssistances": 6,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp024-2-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp024-2-e2",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp024-2-e3",
+          "offsetMinutes": 19
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp024-2-e4",
+          "offsetMinutes": 26
+        }
+      ],
+      "location": "Lieu de vie vers l’arrêt des Jardins (lieu fictif)"
+    },
+    {
+      "id": "jp024-3",
+      "patientId": "p024",
+      "date": "2026-10-04T09:00:00.000Z",
+      "context": "session",
+      "routeId": "p024-centre",
+      "routeName": "Parvis vers l’accueil du centre",
+      "environment": "familiar",
+      "durationMinutes": 25,
+      "distanceKm": 0.8,
+      "automaticAssistances": 4,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp024-3-e1",
+          "offsetMinutes": 4
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp024-3-e2",
+          "offsetMinutes": 8
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp024-3-e3",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp024-3-e4",
+          "offsetMinutes": 17
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp024-3-e5",
+          "offsetMinutes": 21
+        }
+      ],
+      "location": "Parvis vers l’accueil du centre (lieu fictif)"
+    },
+    {
+      "id": "jp024-4",
+      "patientId": "p024",
+      "date": "2026-10-01T09:00:00.000Z",
+      "context": "daily",
+      "routeId": "p024-epicerie",
+      "routeName": "Lieu de vie vers l’épicerie",
+      "environment": "familiar",
+      "durationMinutes": 26,
+      "distanceKm": 1.3,
+      "automaticAssistances": 3,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp024-4-e1",
+          "offsetMinutes": 7
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp024-4-e2",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp024-4-e3",
+          "offsetMinutes": 20
+        }
+      ],
+      "location": "Lieu de vie vers l’épicerie (lieu fictif)"
+    },
+    {
+      "id": "jp024-5",
+      "patientId": "p024",
+      "date": "2026-09-29T09:00:00.000Z",
+      "context": "session",
+      "routeId": "p024-centre",
+      "routeName": "Parvis vers l’accueil du centre",
+      "environment": "familiar",
+      "durationMinutes": 26,
+      "distanceKm": 0.8,
+      "automaticAssistances": 5,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp024-5-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp024-5-e2",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp024-5-e3",
+          "offsetMinutes": 16
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp024-5-e4",
+          "offsetMinutes": 21
+        }
+      ],
+      "location": "Parvis vers l’accueil du centre (lieu fictif)"
+    },
+    {
+      "id": "jp024-6",
+      "patientId": "p024",
+      "date": "2026-09-23T09:00:00.000Z",
+      "context": "daily",
+      "routeId": "p024-bus",
+      "routeName": "Lieu de vie vers l’arrêt des Jardins",
+      "environment": "new",
+      "durationMinutes": 31,
+      "distanceKm": 1.7,
+      "automaticAssistances": 4,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp024-6-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp024-6-e2",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp024-6-e3",
+          "offsetMinutes": 16
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp024-6-e4",
+          "offsetMinutes": 21
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp024-6-e5",
+          "offsetMinutes": 26
+        }
+      ],
+      "location": "Lieu de vie vers l’arrêt des Jardins (lieu fictif)"
+    },
+    {
+      "id": "jp024-7",
+      "patientId": "p024",
+      "date": "2026-09-16T09:00:00.000Z",
+      "context": "session",
+      "routeId": "p024-centre",
+      "routeName": "Parvis vers l’accueil du centre",
+      "environment": "familiar",
+      "durationMinutes": 24,
+      "distanceKm": 0.7,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp024-7-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp024-7-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp024-7-e3",
+          "offsetMinutes": 18
+        }
+      ],
+      "location": "Parvis vers l’accueil du centre (lieu fictif)"
+    },
+    {
+      "id": "jp024-8",
+      "patientId": "p024",
+      "date": "2026-09-11T09:00:00.000Z",
+      "context": "daily",
+      "routeId": "p024-epicerie",
+      "routeName": "Lieu de vie vers l’épicerie",
+      "environment": "familiar",
+      "durationMinutes": 25,
+      "distanceKm": 1.2,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp024-8-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp024-8-e2",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp024-8-e3",
+          "offsetMinutes": 15
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp024-8-e4",
+          "offsetMinutes": 20
+        }
+      ],
+      "location": "Lieu de vie vers l’épicerie (lieu fictif)"
+    },
+    {
+      "id": "jp031-1",
+      "patientId": "p031",
+      "date": "2026-10-07T08:48:00.000Z",
+      "context": "daily",
+      "routeId": "p031-commerce",
+      "routeName": "Lieu de vie vers le commerce de proximité",
+      "environment": "familiar",
+      "durationMinutes": 34,
+      "distanceKm": 1.8,
+      "automaticAssistances": 4,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp031-1-e1",
+          "offsetMinutes": 7
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp031-1-e2",
+          "offsetMinutes": 14
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp031-1-e3",
+          "offsetMinutes": 20
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp031-1-e4",
+          "offsetMinutes": 27
+        }
+      ],
+      "location": "Lieu de vie vers le commerce de proximité (lieu fictif)"
+    },
+    {
+      "id": "jp031-2",
+      "patientId": "p031",
+      "date": "2026-10-05T08:48:00.000Z",
+      "context": "session",
+      "routeId": "p031-centre",
+      "routeName": "Accueil vers la salle d’activité",
+      "environment": "familiar",
+      "durationMinutes": 27,
+      "distanceKm": 0.9,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp031-2-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp031-2-e2",
+          "offsetMinutes": 11
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp031-2-e3",
+          "offsetMinutes": 16
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp031-2-e4",
+          "offsetMinutes": 22
+        }
+      ],
+      "location": "Accueil vers la salle d’activité (lieu fictif)"
+    },
+    {
+      "id": "jp031-3",
+      "patientId": "p031",
+      "date": "2026-10-02T08:48:00.000Z",
+      "context": "daily",
+      "routeId": "p031-bus",
+      "routeName": "Quartier vers l’arrêt de bus",
+      "environment": "new",
+      "durationMinutes": 23,
+      "distanceKm": 1.1,
+      "automaticAssistances": 3,
+      "requestedAssistances": 0,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp031-3-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp031-3-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp031-3-e3",
+          "offsetMinutes": 17
+        }
+      ],
+      "location": "Quartier vers l’arrêt de bus (lieu fictif)"
+    },
+    {
+      "id": "jp031-4",
+      "patientId": "p031",
+      "date": "2026-09-28T08:48:00.000Z",
+      "context": "daily",
+      "routeId": "p031-commerce",
+      "routeName": "Lieu de vie vers le commerce de proximité",
+      "environment": "familiar",
+      "durationMinutes": 33,
+      "distanceKm": 1.7,
+      "automaticAssistances": 4,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp031-4-e1",
+          "offsetMinutes": 7
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp031-4-e2",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp031-4-e3",
+          "offsetMinutes": 20
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp031-4-e4",
+          "offsetMinutes": 26
+        }
+      ],
+      "location": "Lieu de vie vers le commerce de proximité (lieu fictif)"
+    },
+    {
+      "id": "jp031-5",
+      "patientId": "p031",
+      "date": "2026-09-24T08:48:00.000Z",
+      "context": "session",
+      "routeId": "p031-centre",
+      "routeName": "Accueil vers la salle d’activité",
+      "environment": "familiar",
+      "durationMinutes": 26,
+      "distanceKm": 0.8,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp031-5-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp031-5-e2",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp031-5-e3",
+          "offsetMinutes": 16
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp031-5-e4",
+          "offsetMinutes": 21
+        }
+      ],
+      "location": "Accueil vers la salle d’activité (lieu fictif)"
+    },
+    {
+      "id": "jp031-6",
+      "patientId": "p031",
+      "date": "2026-09-17T08:48:00.000Z",
+      "context": "daily",
+      "routeId": "p031-bus",
+      "routeName": "Quartier vers l’arrêt de bus",
+      "environment": "new",
+      "durationMinutes": 24,
+      "distanceKm": 1.1,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp031-6-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp031-6-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp031-6-e3",
+          "offsetMinutes": 18
+        }
+      ],
+      "location": "Quartier vers l’arrêt de bus (lieu fictif)"
+    },
+    {
+      "id": "jp031-7",
+      "patientId": "p031",
+      "date": "2026-09-12T08:48:00.000Z",
+      "context": "session",
+      "routeId": "p031-centre",
+      "routeName": "Accueil vers la salle d’activité",
+      "environment": "familiar",
+      "durationMinutes": 25,
+      "distanceKm": 0.9,
+      "automaticAssistances": 2,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp031-7-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp031-7-e2",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp031-7-e3",
+          "offsetMinutes": 19
+        }
+      ],
+      "location": "Accueil vers la salle d’activité (lieu fictif)"
+    },
+    {
+      "id": "jp042-1",
+      "patientId": "p042",
+      "date": "2026-10-08T08:36:00.000Z",
+      "context": "daily",
+      "routeId": "p042-commerces",
+      "routeName": "Lieu de vie vers les commerces de la place",
+      "environment": "new",
+      "durationMinutes": 36,
+      "distanceKm": 1.8,
+      "automaticAssistances": 7,
+      "requestedAssistances": 3,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp042-1-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp042-1-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp042-1-e3",
+          "offsetMinutes": 18
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp042-1-e4",
+          "offsetMinutes": 24
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp042-1-e5",
+          "offsetMinutes": 30
+        }
+      ],
+      "location": "Lieu de vie vers les commerces de la place (lieu fictif)"
+    },
+    {
+      "id": "jp042-2",
+      "patientId": "p042",
+      "date": "2026-10-07T08:36:00.000Z",
+      "context": "daily",
+      "routeId": "p042-retour",
+      "routeName": "Place vers le lieu de vie",
+      "environment": "familiar",
+      "durationMinutes": 27,
+      "distanceKm": 1.3,
+      "automaticAssistances": 5,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp042-2-e1",
+          "offsetMinutes": 7
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp042-2-e2",
+          "offsetMinutes": 14
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp042-2-e3",
+          "offsetMinutes": 20
+        }
+      ],
+      "location": "Place vers le lieu de vie (lieu fictif)"
+    },
+    {
+      "id": "jp042-3",
+      "patientId": "p042",
+      "date": "2026-10-03T08:36:00.000Z",
+      "context": "session",
+      "routeId": "p042-centre",
+      "routeName": "Parvis vers l’accueil du centre",
+      "environment": "familiar",
+      "durationMinutes": 29,
+      "distanceKm": 1,
+      "automaticAssistances": 5,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp042-3-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp042-3-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp042-3-e3",
+          "offsetMinutes": 17
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp042-3-e4",
+          "offsetMinutes": 23
+        }
+      ],
+      "location": "Parvis vers l’accueil du centre (lieu fictif)"
+    },
+    {
+      "id": "jp042-4",
+      "patientId": "p042",
+      "date": "2026-09-30T08:36:00.000Z",
+      "context": "daily",
+      "routeId": "p042-commerces",
+      "routeName": "Lieu de vie vers les commerces de la place",
+      "environment": "new",
+      "durationMinutes": 37,
+      "distanceKm": 1.9,
+      "automaticAssistances": 6,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp042-4-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp042-4-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp042-4-e3",
+          "offsetMinutes": 19
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp042-4-e4",
+          "offsetMinutes": 25
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp042-4-e5",
+          "offsetMinutes": 31
+        }
+      ],
+      "location": "Lieu de vie vers les commerces de la place (lieu fictif)"
+    },
+    {
+      "id": "jp042-5",
+      "patientId": "p042",
+      "date": "2026-09-25T08:36:00.000Z",
+      "context": "session",
+      "routeId": "p042-centre",
+      "routeName": "Parvis vers l’accueil du centre",
+      "environment": "familiar",
+      "durationMinutes": 28,
+      "distanceKm": 0.9,
+      "automaticAssistances": 4,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp042-5-e1",
+          "offsetMinutes": 7
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp042-5-e2",
+          "offsetMinutes": 14
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp042-5-e3",
+          "offsetMinutes": 21
+        }
+      ],
+      "location": "Parvis vers l’accueil du centre (lieu fictif)"
+    },
+    {
+      "id": "jp042-6",
+      "patientId": "p042",
+      "date": "2026-09-18T08:36:00.000Z",
+      "context": "daily",
+      "routeId": "p042-retour",
+      "routeName": "Place vers le lieu de vie",
+      "environment": "familiar",
+      "durationMinutes": 28,
+      "distanceKm": 1.3,
+      "automaticAssistances": 4,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp042-6-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp042-6-e2",
+          "offsetMinutes": 11
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp042-6-e3",
+          "offsetMinutes": 17
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp042-6-e4",
+          "offsetMinutes": 22
+        }
+      ],
+      "location": "Place vers le lieu de vie (lieu fictif)"
+    },
+    {
+      "id": "jp042-7",
+      "patientId": "p042",
+      "date": "2026-09-13T08:36:00.000Z",
+      "context": "session",
+      "routeId": "p042-centre",
+      "routeName": "Parvis vers l’accueil du centre",
+      "environment": "familiar",
+      "durationMinutes": 30,
+      "distanceKm": 1,
+      "automaticAssistances": 4,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp042-7-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp042-7-e2",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp042-7-e3",
+          "offsetMinutes": 15
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp042-7-e4",
+          "offsetMinutes": 20
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp042-7-e5",
+          "offsetMinutes": 25
+        }
+      ],
+      "location": "Parvis vers l’accueil du centre (lieu fictif)"
+    },
+    {
+      "id": "jp057-1",
+      "patientId": "p057",
+      "date": "2026-10-07T08:24:00.000Z",
+      "context": "daily",
+      "routeId": "p057-retour",
+      "routeName": "Centre vers le lieu de vie",
+      "environment": "familiar",
+      "durationMinutes": 19,
+      "distanceKm": 0.7,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp057-1-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp057-1-e2",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp057-1-e3",
+          "offsetMinutes": 14
+        }
+      ],
+      "location": "Centre vers le lieu de vie (lieu fictif)"
+    },
+    {
+      "id": "jp057-2",
+      "patientId": "p057",
+      "date": "2026-10-06T08:24:00.000Z",
+      "context": "session",
+      "routeId": "p057-salle",
+      "routeName": "Accueil vers la salle d’activité",
+      "environment": "familiar",
+      "durationMinutes": 25,
+      "distanceKm": 0.6,
+      "automaticAssistances": 4,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp057-2-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp057-2-e2",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp057-2-e3",
+          "offsetMinutes": 15
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp057-2-e4",
+          "offsetMinutes": 20
+        }
+      ],
+      "location": "Accueil vers la salle d’activité (lieu fictif)"
+    },
+    {
+      "id": "jp057-3",
+      "patientId": "p057",
+      "date": "2026-10-03T08:24:00.000Z",
+      "context": "daily",
+      "routeId": "p057-retour",
+      "routeName": "Centre vers le lieu de vie",
+      "environment": "familiar",
+      "durationMinutes": 20,
+      "distanceKm": 0.7,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp057-3-e1",
+          "offsetMinutes": 4
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp057-3-e2",
+          "offsetMinutes": 8
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp057-3-e3",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp057-3-e4",
+          "offsetMinutes": 16
+        }
+      ],
+      "location": "Centre vers le lieu de vie (lieu fictif)"
+    },
+    {
+      "id": "jp057-4",
+      "patientId": "p057",
+      "date": "2026-09-27T08:24:00.000Z",
+      "context": "session",
+      "routeId": "p057-salle",
+      "routeName": "Accueil vers la salle d’activité",
+      "environment": "familiar",
+      "durationMinutes": 26,
+      "distanceKm": 0.6,
+      "automaticAssistances": 4,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp057-4-e1",
+          "offsetMinutes": 7
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp057-4-e2",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp057-4-e3",
+          "offsetMinutes": 20
+        }
+      ],
+      "location": "Accueil vers la salle d’activité (lieu fictif)"
+    },
+    {
+      "id": "jp057-5",
+      "patientId": "p057",
+      "date": "2026-09-22T08:24:00.000Z",
+      "context": "daily",
+      "routeId": "p057-retour",
+      "routeName": "Centre vers le lieu de vie",
+      "environment": "familiar",
+      "durationMinutes": 18,
+      "distanceKm": 0.7,
+      "automaticAssistances": 2,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp057-5-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp057-5-e2",
+          "offsetMinutes": 9
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp057-5-e3",
+          "offsetMinutes": 14
+        }
+      ],
+      "location": "Centre vers le lieu de vie (lieu fictif)"
+    },
+    {
+      "id": "jp057-6",
+      "patientId": "p057",
+      "date": "2026-09-15T08:24:00.000Z",
+      "context": "session",
+      "routeId": "p057-salle",
+      "routeName": "Accueil vers la salle d’activité",
+      "environment": "familiar",
+      "durationMinutes": 24,
+      "distanceKm": 0.6,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp057-6-e1",
+          "offsetMinutes": 5
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp057-6-e2",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp057-6-e3",
+          "offsetMinutes": 14
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp057-6-e4",
+          "offsetMinutes": 19
+        }
+      ],
+      "location": "Accueil vers la salle d’activité (lieu fictif)"
+    },
+    {
+      "id": "jp063-1",
+      "patientId": "p063",
+      "date": "2026-10-07T08:12:00.000Z",
+      "context": "daily",
+      "routeId": "p063-boulangerie",
+      "routeName": "Lieu de vie vers la boulangerie",
+      "environment": "familiar",
+      "durationMinutes": 30,
+      "distanceKm": 1.5,
+      "automaticAssistances": 4,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp063-1-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp063-1-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp063-1-e3",
+          "offsetMinutes": 18
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp063-1-e4",
+          "offsetMinutes": 24
+        }
+      ],
+      "location": "Lieu de vie vers la boulangerie (lieu fictif)"
+    },
+    {
+      "id": "jp063-2",
+      "patientId": "p063",
+      "date": "2026-10-05T08:12:00.000Z",
+      "context": "session",
+      "routeId": "p063-centre",
+      "routeName": "Parvis vers l’accueil du centre",
+      "environment": "familiar",
+      "durationMinutes": 29,
+      "distanceKm": 1.1,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp063-2-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp063-2-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp063-2-e3",
+          "offsetMinutes": 17
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp063-2-e4",
+          "offsetMinutes": 23
+        }
+      ],
+      "location": "Parvis vers l’accueil du centre (lieu fictif)"
+    },
+    {
+      "id": "jp063-3",
+      "patientId": "p063",
+      "date": "2026-10-02T08:12:00.000Z",
+      "context": "daily",
+      "routeId": "p063-bus",
+      "routeName": "Lieu de vie vers l’arrêt de bus",
+      "environment": "new",
+      "durationMinutes": 34,
+      "distanceKm": 1.8,
+      "automaticAssistances": 4,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp063-3-e1",
+          "offsetMinutes": 9
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp063-3-e2",
+          "offsetMinutes": 17
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp063-3-e3",
+          "offsetMinutes": 26
+        }
+      ],
+      "location": "Lieu de vie vers l’arrêt de bus (lieu fictif)"
+    },
+    {
+      "id": "jp063-4",
+      "patientId": "p063",
+      "date": "2026-09-26T08:12:00.000Z",
+      "context": "daily",
+      "routeId": "p063-boulangerie",
+      "routeName": "Lieu de vie vers la boulangerie",
+      "environment": "familiar",
+      "durationMinutes": 29,
+      "distanceKm": 1.5,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp063-4-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp063-4-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp063-4-e3",
+          "offsetMinutes": 17
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp063-4-e4",
+          "offsetMinutes": 23
+        }
+      ],
+      "location": "Lieu de vie vers la boulangerie (lieu fictif)"
+    },
+    {
+      "id": "jp063-5",
+      "patientId": "p063",
+      "date": "2026-09-21T08:12:00.000Z",
+      "context": "session",
+      "routeId": "p063-centre",
+      "routeName": "Parvis vers l’accueil du centre",
+      "environment": "familiar",
+      "durationMinutes": 28,
+      "distanceKm": 0.9,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp063-5-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp063-5-e2",
+          "offsetMinutes": 11
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp063-5-e3",
+          "offsetMinutes": 17
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp063-5-e4",
+          "offsetMinutes": 22
+        }
+      ],
+      "location": "Parvis vers l’accueil du centre (lieu fictif)"
+    },
+    {
+      "id": "jp063-6",
+      "patientId": "p063",
+      "date": "2026-09-14T08:12:00.000Z",
+      "context": "daily",
+      "routeId": "p063-bus",
+      "routeName": "Lieu de vie vers l’arrêt de bus",
+      "environment": "new",
+      "durationMinutes": 33,
+      "distanceKm": 1.7,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp063-6-e1",
+          "offsetMinutes": 8
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp063-6-e2",
+          "offsetMinutes": 17
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp063-6-e3",
+          "offsetMinutes": 25
+        }
+      ],
+      "location": "Lieu de vie vers l’arrêt de bus (lieu fictif)"
+    },
+    {
+      "id": "jp078-1",
+      "patientId": "p078",
+      "date": "2026-10-06T08:00:00.000Z",
+      "context": "daily",
+      "routeId": "p078-retour",
+      "routeName": "Centre vers le lieu de vie",
+      "environment": "familiar",
+      "durationMinutes": 19,
+      "distanceKm": 0.7,
+      "automaticAssistances": 3,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp078-1-e1",
+          "offsetMinutes": 3
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp078-1-e2",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp078-1-e3",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp078-1-e4",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp078-1-e5",
+          "offsetMinutes": 16
+        }
+      ],
+      "location": "Centre vers le lieu de vie (lieu fictif)"
+    },
+    {
+      "id": "jp078-2",
+      "patientId": "p078",
+      "date": "2026-10-04T08:00:00.000Z",
+      "context": "session",
+      "routeId": "p078-retour",
+      "routeName": "Centre vers le lieu de vie",
+      "environment": "familiar",
+      "durationMinutes": 23,
+      "distanceKm": 0.6,
+      "automaticAssistances": 4,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp078-2-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp078-2-e2",
+          "offsetMinutes": 12
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp078-2-e3",
+          "offsetMinutes": 17
+        }
+      ],
+      "location": "Centre vers le lieu de vie (lieu fictif)"
+    },
+    {
+      "id": "jp078-3",
+      "patientId": "p078",
+      "date": "2026-10-02T08:00:00.000Z",
+      "context": "daily",
+      "routeId": "p078-commerce",
+      "routeName": "Lieu de vie vers le commerce de proximité",
+      "environment": "new",
+      "durationMinutes": 21,
+      "distanceKm": 0.8,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un mobilier bas est signalé sur le parcours.",
+          "voice": "Mobilier bas devant vous, légèrement à droite.",
+          "position": "Allée des Tilleuls, près du banc (lieu fictif)",
+          "id": "jp078-3-e1",
+          "offsetMinutes": 4
+        },
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp078-3-e2",
+          "offsetMinutes": 8
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp078-3-e3",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp078-3-e4",
+          "offsetMinutes": 17
+        }
+      ],
+      "location": "Lieu de vie vers le commerce de proximité (lieu fictif)"
+    },
+    {
+      "id": "jp078-4",
+      "patientId": "p078",
+      "date": "2026-09-29T08:00:00.000Z",
+      "context": "daily",
+      "routeId": "p078-retour",
+      "routeName": "Centre vers le lieu de vie",
+      "environment": "familiar",
+      "durationMinutes": 20,
+      "distanceKm": 0.7,
+      "automaticAssistances": 4,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "entrance",
+          "description": "L’entrée du bâtiment est repérée.",
+          "voice": "Entrée du bâtiment à gauche, à environ trois mètres.",
+          "position": "Parvis du centre, côté accueil (lieu fictif)",
+          "id": "jp078-4-e1",
+          "offsetMinutes": 3
+        },
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp078-4-e2",
+          "offsetMinutes": 7
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp078-4-e3",
+          "offsetMinutes": 10
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp078-4-e4",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp078-4-e5",
+          "offsetMinutes": 17
+        }
+      ],
+      "location": "Centre vers le lieu de vie (lieu fictif)"
+    },
+    {
+      "id": "jp078-5",
+      "patientId": "p078",
+      "date": "2026-09-20T08:00:00.000Z",
+      "context": "session",
+      "routeId": "p078-retour",
+      "routeName": "Centre vers le lieu de vie",
+      "environment": "familiar",
+      "durationMinutes": 22,
+      "distanceKm": 0.6,
+      "automaticAssistances": 3,
+      "requestedAssistances": 2,
+      "events": [
+        {
+          "category": "landmark",
+          "description": "Un repère fixe est annoncé à une intersection.",
+          "voice": "Le repère de la place se trouve sur votre gauche.",
+          "position": "Place des Tilleuls, première intersection (lieu fictif)",
+          "id": "jp078-5-e1",
+          "offsetMinutes": 6
+        },
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp078-5-e2",
+          "offsetMinutes": 11
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp078-5-e3",
+          "offsetMinutes": 17
+        }
+      ],
+      "location": "Centre vers le lieu de vie (lieu fictif)"
+    },
+    {
+      "id": "jp078-6",
+      "patientId": "p078",
+      "date": "2026-09-12T08:00:00.000Z",
+      "context": "daily",
+      "routeId": "p078-commerce",
+      "routeName": "Lieu de vie vers le commerce de proximité",
+      "environment": "new",
+      "durationMinutes": 22,
+      "distanceKm": 0.8,
+      "automaticAssistances": 3,
+      "requestedAssistances": 1,
+      "events": [
+        {
+          "category": "obstacle",
+          "description": "Un objet temporaire est détecté près du passage.",
+          "voice": "Objet près du passage, devant vous à environ deux mètres.",
+          "position": "Promenade des Jardins, entrée nord (lieu fictif)",
+          "id": "jp078-6-e1",
+          "offsetMinutes": 4
+        },
+        {
+          "category": "other",
+          "description": "Une description de l’environnement est demandée.",
+          "voice": "Un espace ouvert devant vous, avec un passage sur la droite.",
+          "id": "jp078-6-e2",
+          "offsetMinutes": 9
+        },
+        {
+          "category": "entrance",
+          "description": "Une porte intérieure est repérée.",
+          "voice": "Porte sur votre droite, à environ un mètre.",
+          "position": "Centre, couloir de l’accueil (lieu fictif)",
+          "id": "jp078-6-e3",
+          "offsetMinutes": 13
+        },
+        {
+          "category": "landmark",
+          "description": "Le repère d’arrivée est retrouvé.",
+          "voice": "Repère d’arrivée devant vous, près de l’accueil.",
+          "position": "Centre, hall d’accueil (lieu fictif)",
+          "id": "jp078-6-e4",
+          "offsetMinutes": 18
+        }
+      ],
+      "location": "Lieu de vie vers le commerce de proximité (lieu fictif)"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s024-1",
+      "patientId": "p024",
+      "date": "2026-09-29T09:00:00+02:00",
+      "status": "completed",
+      "objective": "Rejoindre l’accueil du centre depuis le parvis",
+      "observation": "Parcours réalisé avec une indication verbale; difficulté et confiance déclarées modérées."
+    },
+    {
+      "id": "s024-2",
+      "patientId": "p024",
+      "date": "2026-10-04T09:00:00+02:00",
+      "status": "completed",
+      "objective": "Rejoindre l’épicerie du quartier",
+      "observation": "Activité terminée sans aide humaine; la personne déclare une difficulté faible."
+    },
+    {
+      "id": "s024-3",
+      "patientId": "p024",
+      "date": "2026-10-09T09:30:00+02:00",
+      "status": "upcoming",
+      "objective": "Rejoindre l’arrêt de bus des Jardins",
+      "observation": "Noter l’aide humaine nécessaire et recueillir la confiance ressentie."
+    },
+    {
+      "id": "s031-1",
+      "patientId": "p031",
+      "date": "2026-09-24T10:00:00+02:00",
+      "status": "completed",
+      "objective": "Aller au commerce de proximité",
+      "observation": "Activité terminée sans aide humaine; confiance déclarée élevée sur ce trajet familier."
+    },
+    {
+      "id": "s031-2",
+      "patientId": "p031",
+      "date": "2026-10-05T10:00:00+02:00",
+      "status": "completed",
+      "objective": "Trouver l’arrêt de bus pour revenir au centre",
+      "observation": "Parcours interrompu avec accompagnement; difficulté élevée et confiance faible déclarées."
+    },
+    {
+      "id": "s031-3",
+      "patientId": "p031",
+      "date": "2026-10-12T10:00:00+02:00",
+      "status": "upcoming",
+      "objective": "Reprendre le trajet vers l’arrêt de bus",
+      "observation": "Échanger sur l’interruption précédente avant un nouvel essai accompagné."
+    },
+    {
+      "id": "s042-1",
+      "patientId": "p042",
+      "date": "2026-09-25T14:00:00+02:00",
+      "status": "completed",
+      "objective": "Rejoindre l’accueil du centre",
+      "observation": "Activité terminée sans aide humaine; confiance modérée déclarée, objectif validé sur ce trajet familier."
+    },
+    {
+      "id": "s042-2",
+      "patientId": "p042",
+      "date": "2026-10-03T10:00:00+02:00",
+      "status": "completed",
+      "objective": "Rejoindre les commerces de la place des Tilleuls",
+      "observation": "Activité terminée avec accompagnement; difficulté élevée déclarée sur ce parcours nouveau."
+    },
+    {
+      "id": "s042-3",
+      "patientId": "p042",
+      "date": "2026-10-09T14:00:00+02:00",
+      "status": "upcoming",
+      "objective": "Reprendre le trajet vers les commerces de la place",
+      "observation": "Comparer les aides humaines et recueillir le ressenti avant et après le trajet."
+    },
+    {
+      "id": "s057-1",
+      "patientId": "p057",
+      "date": "2026-09-27T11:00:00+02:00",
+      "status": "completed",
+      "objective": "Aller de l’accueil à la salle d’activité",
+      "observation": "Activité terminée avec accompagnement; difficulté et confiance modérées déclarées."
+    },
+    {
+      "id": "s057-2",
+      "patientId": "p057",
+      "date": "2026-10-06T09:00:00+02:00",
+      "status": "completed",
+      "objective": "Rejoindre la salle d’activité par le trajet familier",
+      "observation": "Activité terminée avec une indication verbale; confiance faible déclarée, échange à compléter."
+    },
+    {
+      "id": "s057-3",
+      "patientId": "p057",
+      "date": "2026-10-13T11:00:00+02:00",
+      "status": "upcoming",
+      "objective": "Rentrer au lieu de vie depuis le centre",
+      "observation": "Prévoir un essai accompagné puis noter la difficulté ressentie."
+    },
+    {
+      "id": "s063-1",
+      "patientId": "p063",
+      "date": "2026-09-21T15:00:00+02:00",
+      "status": "completed",
+      "objective": "Rejoindre la boulangerie du quartier",
+      "observation": "Activité terminée avec une indication verbale; difficulté modérée déclarée."
+    },
+    {
+      "id": "s063-2",
+      "patientId": "p063",
+      "date": "2026-10-05T09:00:00+02:00",
+      "status": "completed",
+      "objective": "Rejoindre l’accueil du centre depuis le parvis",
+      "observation": "Activité terminée sans aide humaine; confiance élevée déclarée, objectif validé par le professionnel."
+    },
+    {
+      "id": "s063-3",
+      "patientId": "p063",
+      "date": "2026-10-14T15:00:00+02:00",
+      "status": "upcoming",
+      "objective": "Rejoindre l’arrêt de bus du quartier",
+      "observation": "Prévoir un essai accompagné et recueillir les aides nécessaires et le ressenti."
+    },
+    {
+      "id": "s078-1",
+      "patientId": "p078",
+      "date": "2026-09-20T10:00:00+02:00",
+      "status": "completed",
+      "objective": "Rentrer au lieu de vie depuis le centre",
+      "observation": "Parcours interrompu avec accompagnement; difficulté élevée et confiance faible déclarées."
+    },
+    {
+      "id": "s078-2",
+      "patientId": "p078",
+      "date": "2026-10-04T10:00:00+02:00",
+      "status": "completed",
+      "objective": "Reprendre le retour au lieu de vie",
+      "observation": "Activité terminée avec accompagnement; confiance modérée déclarée, aide toujours nécessaire."
+    },
+    {
+      "id": "s078-3",
+      "patientId": "p078",
+      "date": "2026-10-15T10:30:00+02:00",
+      "status": "upcoming",
+      "objective": "Rejoindre le commerce de proximité",
+      "observation": "Prévoir un premier essai accompagné et échanger sur les demandes d’aide."
+    }
+  ],
+  "functionalObservations": [
+    {
+      "id": "o024-1",
+      "patientId": "p024",
+      "sessionId": "s024-1",
+      "date": "2026-09-29T09:35:00+02:00",
+      "activity": "Rejoindre l’accueil du centre depuis le parvis",
+      "routeId": "p024-centre",
+      "completed": true,
+      "humanHelp": "verbal",
+      "difficulty": "moderate",
+      "confidence": "moderate",
+      "patientFeedback": "J’ai retrouvé l’accueil après une indication sur le dernier virage.",
+      "clinicianNote": "Activité terminée; une indication verbale au dernier changement de direction. Objectif validé sur ce parcours."
+    },
+    {
+      "id": "o024-2",
+      "patientId": "p024",
+      "sessionId": "s024-2",
+      "date": "2026-10-04T09:35:00+02:00",
+      "activity": "Rejoindre l’épicerie du quartier",
+      "routeId": "p024-epicerie",
+      "completed": true,
+      "humanHelp": "none",
+      "difficulty": "low",
+      "confidence": "high",
+      "patientFeedback": "J’ai retrouvé l’entrée et je me suis senti à l’aise sur ce trajet.",
+      "clinicianNote": "Activité terminée sans intervention humaine pendant cet essai; résultat limité à ce trajet et à cette séance."
+    },
+    {
+      "id": "o031-1",
+      "patientId": "p031",
+      "sessionId": "s031-1",
+      "date": "2026-09-24T10:40:00+02:00",
+      "activity": "Aller au commerce de proximité",
+      "routeId": "p031-commerce",
+      "completed": true,
+      "humanHelp": "none",
+      "difficulty": "low",
+      "confidence": "high",
+      "patientFeedback": "Je connais ce trajet et je me sens en confiance pour rejoindre le commerce.",
+      "clinicianNote": "Activité terminée sur le parcours familier sans aide humaine pendant cet essai."
+    },
+    {
+      "id": "o031-2",
+      "patientId": "p031",
+      "sessionId": "s031-2",
+      "date": "2026-10-05T10:35:00+02:00",
+      "activity": "Trouver l’arrêt de bus pour revenir au centre",
+      "routeId": "p031-bus",
+      "completed": false,
+      "humanHelp": "accompanied",
+      "difficulty": "high",
+      "confidence": "low",
+      "patientFeedback": "J’ai préféré arrêter avant l’arrêt de bus; je n’étais pas sûr de la direction.",
+      "clinicianNote": "Activité interrompue à la demande de la personne. Le professionnel a accompagné le retour; nouvel essai à préparer."
+    },
+    {
+      "id": "o042-1",
+      "patientId": "p042",
+      "sessionId": "s042-1",
+      "date": "2026-09-25T14:35:00+02:00",
+      "activity": "Rejoindre l’accueil du centre",
+      "routeId": "p042-centre",
+      "completed": true,
+      "humanHelp": "none",
+      "difficulty": "low",
+      "confidence": "moderate",
+      "patientFeedback": "J’ai retrouvé l’accueil, mais j’ai pris le temps de vérifier l’entrée.",
+      "clinicianNote": "Activité terminée sans aide humaine. Objectif d’accès à l’accueil validé sur ce parcours familier."
+    },
+    {
+      "id": "o042-2",
+      "patientId": "p042",
+      "sessionId": "s042-2",
+      "date": "2026-10-03T10:40:00+02:00",
+      "activity": "Rejoindre les commerces de la place des Tilleuls",
+      "routeId": "p042-commerces",
+      "completed": true,
+      "humanHelp": "accompanied",
+      "difficulty": "high",
+      "confidence": "moderate",
+      "patientFeedback": "J’ai rejoint la place avec vous; les passages étaient difficiles à suivre.",
+      "clinicianNote": "Activité terminée avec accompagnement sur un parcours nouveau. Reprendre les situations décrites avant le prochain essai."
+    },
+    {
+      "id": "o057-1",
+      "patientId": "p057",
+      "sessionId": "s057-1",
+      "date": "2026-09-27T11:30:00+02:00",
+      "activity": "Aller de l’accueil à la salle d’activité",
+      "routeId": "p057-salle",
+      "completed": true,
+      "humanHelp": "accompanied",
+      "difficulty": "moderate",
+      "confidence": "moderate",
+      "patientFeedback": "J’ai trouvé la salle avec votre présence à côté de moi.",
+      "clinicianNote": "Activité terminée avec accompagnement tout au long du couloir."
+    },
+    {
+      "id": "o057-2",
+      "patientId": "p057",
+      "sessionId": "s057-2",
+      "date": "2026-10-06T09:30:00+02:00",
+      "activity": "Rejoindre la salle d’activité par le trajet familier",
+      "routeId": "p057-salle",
+      "completed": true,
+      "humanHelp": "verbal",
+      "difficulty": "moderate",
+      "confidence": "low",
+      "patientFeedback": "J’ai moins demandé votre aide, mais je n’étais pas rassuré aujourd’hui.",
+      "clinicianNote": "Activité terminée avec une indication verbale. La confiance déclarée reste faible; échange à compléter."
+    },
+    {
+      "id": "o063-1",
+      "patientId": "p063",
+      "sessionId": "s063-1",
+      "date": "2026-09-21T15:35:00+02:00",
+      "activity": "Rejoindre la boulangerie du quartier",
+      "routeId": "p063-boulangerie",
+      "completed": true,
+      "humanHelp": "verbal",
+      "difficulty": "moderate",
+      "confidence": "moderate",
+      "patientFeedback": "Une indication m’a aidé à retrouver le dernier passage vers la boulangerie.",
+      "clinicianNote": "Activité terminée après une indication verbale; poursuivre le travail sur ce trajet."
+    },
+    {
+      "id": "o063-2",
+      "patientId": "p063",
+      "sessionId": "s063-2",
+      "date": "2026-10-05T09:35:00+02:00",
+      "activity": "Rejoindre l’accueil du centre depuis le parvis",
+      "routeId": "p063-centre",
+      "completed": true,
+      "humanHelp": "none",
+      "difficulty": "low",
+      "confidence": "high",
+      "patientFeedback": "J’ai retrouvé l’accueil sans hésitation pendant cet essai.",
+      "clinicianNote": "Activité terminée sans aide humaine; objectif validé par le professionnel sur ce parcours familier."
+    },
+    {
+      "id": "o078-1",
+      "patientId": "p078",
+      "sessionId": "s078-1",
+      "date": "2026-09-20T10:30:00+02:00",
+      "activity": "Rentrer au lieu de vie depuis le centre",
+      "routeId": "p078-retour",
+      "completed": false,
+      "humanHelp": "accompanied",
+      "difficulty": "high",
+      "confidence": "low",
+      "patientFeedback": "Je ne souhaitais pas continuer le retour cette fois-ci.",
+      "clinicianNote": "Activité interrompue à la demande de la personne et retour accompagné par le professionnel."
+    },
+    {
+      "id": "o078-2",
+      "patientId": "p078",
+      "sessionId": "s078-2",
+      "date": "2026-10-04T10:30:00+02:00",
+      "activity": "Reprendre le retour au lieu de vie",
+      "routeId": "p078-retour",
+      "completed": true,
+      "humanHelp": "accompanied",
+      "difficulty": "high",
+      "confidence": "moderate",
+      "patientFeedback": "J’ai fait le retour avec vous; cela reste difficile et j’ai encore besoin d’être accompagné.",
+      "clinicianNote": "Activité terminée avec accompagnement. La difficulté déclarée reste élevée; ne pas conclure à une réalisation sans aide."
+    }
+  ]
+}

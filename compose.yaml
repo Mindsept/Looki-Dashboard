@@ -1,0 +1,68 @@
+services:
+  init-secrets:
+    image: python:3.13-slim
+    command: ["python", "/init-secrets.py"]
+    volumes:
+      - ./infra/init-secrets.py:/init-secrets.py:ro
+      - looki_secrets:/secrets
+    network_mode: none
+    mem_limit: 64m
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_USER: looki
+      POSTGRES_DB: looki
+      POSTGRES_PASSWORD_FILE: /run/looki-secrets/postgres_password
+    volumes:
+      - looki_postgres:/var/lib/postgresql/data
+      - looki_secrets:/run/looki-secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U looki -d looki"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    mem_limit: 512m
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGDATABASE: looki
+      PGUSER: looki
+      POSTGRES_PASSWORD_FILE: /run/looki-secrets/postgres_password
+      LOOKI_DEMO_MODE: ${LOOKI_DEMO_MODE:-true}
+      LOOKI_ALLOWED_ORIGINS: http://localhost:${LOOKI_FRONTEND_PORT:-8080},http://127.0.0.1:${LOOKI_FRONTEND_PORT:-8080},http://localhost:5173,http://127.0.0.1:5173
+    env_file:
+      - path: ./backend/.env.local
+        required: false
+    volumes:
+      - looki_secrets:/run/looki-secrets:ro
+      - looki_data:/legacy:ro
+    mem_limit: 512m
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    env_file:
+      - path: ./frontend/.env.local
+        required: false
+    ports:
+      - "127.0.0.1:${LOOKI_FRONTEND_PORT:-8080}:80"
+    mem_limit: 256m
+
+volumes:
+  looki_data:
+  looki_postgres:
+  looki_secrets:

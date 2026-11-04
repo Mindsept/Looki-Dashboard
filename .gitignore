@@ -1,0 +1,21 @@
+# Local credentials and data
+.env*
+!.env.example
+**/.env*
+!**/.env.example
+*.sqlite3*
+*.dump
+*.backup
+.local/
+compose.override.yaml
+# Generated dependencies and output
+**/node_modules/
+**/dist/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/*.pyc
+**/*.log
+**/test-results/
+**/playwright-report/
+.DS_Store
