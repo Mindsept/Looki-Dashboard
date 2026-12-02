@@ -33,6 +33,11 @@ def identity(db, request):
     if not row or (row['center_id']=='demo-centre' and not demo_enabled()):
         logging.info('Authentication rejected')
         fail(401, 'authentication_required', 'Connexion requise pour accéder au suivi.')
+    if row['role'] == 'centres_service' and (
+        not header.startswith('Bearer ') or request.method != 'GET'
+        or not request.url.path.startswith('/api/v1/centres/')
+    ):
+        fail(403, 'service_scope', 'Ce jeton donne uniquement accès au contexte de son centre.')
     if row['role'] != 'device':
         row['grants'] = [str(r['patient_id']) for r in db.execute('''SELECT g.patient_id FROM patient_grants g
             JOIN patients p ON p.id=g.patient_id WHERE g.principal_id=%s AND p.center_id=%s ORDER BY g.patient_id''',

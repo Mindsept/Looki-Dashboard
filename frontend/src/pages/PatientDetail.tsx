@@ -141,6 +141,7 @@ function JourneyDetails({
             <strong>{formatNumber(journey.requestedAssistances)}</strong>
           </div>
         </div>
+        {journey.syncIssue && <p className="muted drawer-section-description" role="status">{journey.syncIssue}</p>}
       </section>
       <PatientTraceMap key={journey.id} journeyId={journey.id} />
       <section className="drawer-section">

@@ -1,6 +1,7 @@
 """Trusted local provisioning, never exposed as an unauthenticated HTTP route."""
 import argparse
 import json
+from pathlib import Path
 from uuid import uuid4
 from .auth import issue_token, new_principal
 from .db import connect, plain
@@ -12,7 +13,7 @@ def main():
     sub=parser.add_subparsers(dest='command',required=True)
     principal=sub.add_parser('principal')
     principal.add_argument('--center',required=True)
-    principal.add_argument('--role',choices=['clinician','reader','device'],required=True)
+    principal.add_argument('--role',choices=['clinician','reader','device','centres_service'],required=True)
     principal.add_argument('--name',required=True)
     patient=sub.add_parser('patient')
     patient.add_argument('--professional',required=True)
@@ -32,13 +33,36 @@ def main():
     assign.add_argument('--from',dest='start',required=True)
     assign.add_argument('--to',dest='end')
     sub.add_parser('sync-vision')
+    center=sub.add_parser('centre-import')
+    center.add_argument('--file',required=True)
+    source=sub.add_parser('vision-source')
+    source.add_argument('--source',required=True)
+    source.add_argument('--instance',required=True)
+    for name in ('replay-vision','vision-status'):
+        command=sub.add_parser(name)
+        command.add_argument('--source',required=True)
     args=parser.parse_args()
     if args.command=='sync-vision':
         from .projection import sync_once
         print(json.dumps({'processed':sync_once()}))
         return
     with connect() as db:
-        if args.command=='principal':
+        if args.command=='centre-import':
+            from .centres import import_context
+            result={'center_id':import_context(db,json.loads(Path(args.file).read_text(encoding='utf-8-sig')))}
+        elif args.command=='vision-source':
+            from .projection import bind_source
+            bind_source(db,args.source,args.instance)
+            result={'source':args.source,'journal_instance_id':uuid(args.instance)}
+        elif args.command in ('replay-vision','vision-status'):
+            if args.command=='replay-vision':
+                from .projection import replay_quarantine
+                for assignment in db.execute('SELECT * FROM assignments WHERE source_instance_id=%s ORDER BY vision_session_id',(args.source,)).fetchall():
+                    replay_quarantine(db,assignment)
+            result={'sessions':db.execute('''SELECT c.*, (SELECT count(*) FROM quarantine q WHERE q.source_instance_id=c.source_instance_id
+                AND q.vision_session_id=c.vision_session_id) AS quarantined_events FROM checkpoints c
+                WHERE source_instance_id=%s ORDER BY vision_session_id''',(args.source,)).fetchall()}
+        elif args.command=='principal':
             identifier=new_principal(db,args.center,args.role,args.name)
             result={'id':identifier,'token':issue_token(db,identifier)}
         elif args.command in ('patient','grant'):

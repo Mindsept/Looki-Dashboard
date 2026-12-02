@@ -154,7 +154,7 @@ async def token_login(request: Request):
         with connect() as db:
             row=db.execute('''SELECT p.role FROM credentials c JOIN principals p ON p.id=c.principal_id
                 WHERE c.token_hash=%s AND (c.expires_at IS NULL OR c.expires_at>now()) AND p.enabled''', (auth.token_hash(data['token']),)).fetchone()
-            if not row or row['role']=='device':
+            if not row or row['role'] not in ('clinician','reader'):
                 fail(401,'invalid_token','Jeton professionnel invalide ou expiré.')
     await run_in_threadpool(check)
     result=response({'authenticated':True})
@@ -172,6 +172,13 @@ def session(request: Request):
         is_demo=auth.demo_enabled() and actor['center_id']=='demo-centre'
         return response({'id':actor['id'],'name':actor['name'],'role':actor['role'],'center_id':actor['center_id'],
             'demo':is_demo,'reference_date':setting(db,'demo_reference_date') if is_demo else now(),'database':'postgresql'})
+
+
+@app.get('/api/v1/centres/{center_id}/context')
+def center_context(center_id: str, request: Request):
+    from .centres import read_context
+    with connect() as db:
+        return response(read_context(db, auth.identity(db, request), center_id))
 
 
 def clinical_write(db, actor, patient_id, collection, request, body, resource_id=None):
