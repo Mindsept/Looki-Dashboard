@@ -20,6 +20,9 @@ def initialize():
         db.execute('SELECT pg_advisory_xact_lock(476982)')
         if not setting(db, 'cursor_secret'):
             set_setting(db, 'cursor_secret', secrets.token_hex(32))
+        if demo_enabled() and not db.execute("SELECT 1 FROM center_contexts WHERE center_id='demo-centre'").fetchone():
+            from .centres import import_context
+            import_context(db, json.loads((ROOT / 'contracts/vision/center-context.example.json').read_text(encoding='utf-8')))
         if not demo_enabled() or setting(db, 'demo_seeded'):
             return
         # Import the old named volume read-only when available. Never reset an existing database.

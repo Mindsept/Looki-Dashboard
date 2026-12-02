@@ -3,11 +3,13 @@ from .validation import PARIS
 
 PATIENT_FIELDS = 'id,center_id,label,review_status,review_reason'
 POINT_FIELDS = 'id,recorded_at,sequence,segment_id,latitude,longitude,accuracy_meters'
-EVENT_FIELDS = 'id,kind,occurred_at,received_at,source_instance_id,source_event_id,vision_session_id,request_id,simulated,description,distance_meters,distance_source'
+EVENT_FIELDS = "id,kind,occurred_at,received_at,source_instance_id,source_event_id,vision_session_id,request_id,simulated,description,distance_meters,distance_source,payload->>'status' AS generation_status,payload->'playback' AS playback"
 
 
 def journeys(db, patient_id, start, end, context=None):
     records = db.execute('''SELECT j.*,r.name AS route_name,
+        ARRAY(SELECT coalesce(c.history_status,'unknown') FROM journey_sessions s JOIN assignments a ON a.vision_session_id=s.vision_session_id
+            LEFT JOIN checkpoints c ON c.source_instance_id=a.source_instance_id AND c.vision_session_id=a.vision_session_id WHERE s.journey_id=j.id) AS vision_states,
         (SELECT count(*) FROM points p WHERE p.journey_id=j.id) AS point_count,
         (SELECT count(*) FROM activity_events e WHERE e.journey_id=j.id AND e.kind='assistance_requested' AND e.simulated IS NOT DISTINCT FROM (j.source_mode='simulated')) AS requests,
         (SELECT count(*) FROM activity_events e WHERE e.journey_id=j.id AND e.kind='alert_emitted' AND e.simulated IS NOT DISTINCT FROM (j.source_mode='simulated')) AS alerts,
@@ -26,6 +28,8 @@ def journeys(db, patient_id, start, end, context=None):
             **{key:j[key] for key in ('id','patient_id','started_at','ended_at','context','route_id','route_name','environment',
                 'active_duration_seconds','distance_meters','distance_method','source_mode')},
             'sync_status':sync,
+            'vision_status': 'purged' if 'purged' in j['vision_states'] else 'source_mismatch' if 'source_mismatch' in j['vision_states'] else
+                'complete' if j['vision_complete'] and j['requests_complete'] else 'unknown' if not j['vision_states'] or 'unknown' in j['vision_states'] else 'collecting',
             'requested_assistances': j['requests'] if j['requests_complete'] else None,
             'emitted_alerts':j['alerts'] if j['vision_complete'] else None,
             'played_alerts':j['played'] if j['played'] else None,

@@ -94,13 +94,8 @@ def ingest(db, actor, body):
         db.execute('INSERT INTO tracking_records VALUES(%s,%s,%s,%s,%s)', (device,eid,jid,sid,Jsonb(record)))
         added += 1
     db.execute('INSERT INTO journey_sessions VALUES(%s,%s) ON CONFLICT DO NOTHING', (jid,sid))
-    # A projection may arrive before the mobile batch. Attach only unambiguous in-interval facts.
-    db.execute('''UPDATE activity_events e SET journey_id=%s WHERE e.journey_id IS NULL AND e.vision_session_id=%s
-        AND coalesce((e.payload->>'captured_at')::timestamptz,e.occurred_at)>=%s AND (%s::timestamptz IS NULL OR coalesce((e.payload->>'captured_at')::timestamptz,e.occurred_at)<=%s::timestamptz)
-        AND NOT EXISTS (SELECT 1 FROM journeys j JOIN journey_sessions s ON s.journey_id=j.id
-          WHERE s.vision_session_id=e.vision_session_id AND j.id<>%s AND coalesce((e.payload->>'captured_at')::timestamptz,e.occurred_at)>=j.started_at
-          AND (j.ended_at IS NULL OR coalesce((e.payload->>'captured_at')::timestamptz,e.occurred_at)<=j.ended_at))''',
-        (jid,sid,journey['started_at'],journey['ended_at'],journey['ended_at'],jid))
+    from .projection import reconcile_journeys
+    reconcile_journeys(db, sid)
     receipt = plain({'batch_id':bid,'journey_id':jid,'received_at':now(),'new_records':added,'duplicate_records':duplicates})
     db.execute('INSERT INTO batch_receipts VALUES(%s,%s,%s,%s)', (device,bid,fingerprint,Jsonb(receipt)))
     return receipt, 201

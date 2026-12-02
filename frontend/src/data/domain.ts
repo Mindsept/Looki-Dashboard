@@ -10,6 +10,7 @@ export interface Journey {
   environment: 'familiar'|'new'|'unknown'; durationMinutes: number|null; distanceKm: number|null;
   automaticAssistances: number|null; requestedAssistances: number|null; events: JourneyEvent[]; location: string;
   syncStatus: 'complete'|'partial'|'unknown'; sourceMode: 'real'|'simulated'|'unknown'
+  syncIssue?: string
 }
 export interface Session { id: string; patientId: string; date: string; endedAt: string|null; objective: string; observation: string; status: 'upcoming'|'completed'|'cancelled'; version: number }
 export interface FunctionalObservation {

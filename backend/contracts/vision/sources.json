@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/Mindsept/Looki--Vision",
+  "revision": "291955b8b589fd6fe6a5bf63e6b7c2e2fb8ba4d9",
+  "files": [
+    {
+      "source_path": "contracts/vision-bi-events.schema.json",
+      "copy_path": "vision-bi-events.schema.json",
+      "sha256": "f378d746719687c549e1ec8752429abbd2803ed59a8f5da796c6af3c8006e542"
+    },
+    {
+      "source_path": "contracts/center-context.schema.json",
+      "copy_path": "center-context.schema.json",
+      "sha256": "fa1eab148a90295cdca5adf3a77a97a97f9ff9e3c0f2d4d67bdfb596e936bcca"
+    },
+    {
+      "source_path": "contracts/examples/center-context.json",
+      "copy_path": "center-context.example.json",
+      "sha256": "37bd89aea93df086da10a1fba8953d7f9fe6a8419e128212473afc6cfe560109"
+    }
+  ]
+}

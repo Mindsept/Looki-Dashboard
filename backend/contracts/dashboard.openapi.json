@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "LOOKi — Dashboard et collecte",
-    "version": "0.1.0",
-    "description": "Contrat dashboard v0.1 maintenu dans Mindsept/Looki-Dashboard, backend/contracts/dashboard.openapi.json. Copie publiée avec révision et empreinte dans Mindsept/Looki---Documentation/contracts/dashboard/. Intégration physique et export des nouvelles demandes audio Vision à finaliser.",
+    "version": "0.2.0",
+    "description": "Contrat maintenu dans Mindsept/Looki-Dashboard. Version 0.2 : suivi des événements Lio et de la complétude Vision, contexte de centre version 1.0. Contrats sources, révisions et synchronisation documentés dans backend/contracts/.",
     "contact": {
       "name": "Équipe LOOKi",
       "url": "https://github.com/Mindsept/Looki---Documentation"
@@ -27,6 +27,10 @@
     {
       "name": "Tracking",
       "description": "Collecte du mobile autorisé."
+    },
+    {
+      "name": "Centres",
+      "description": "Contexte descriptif sans données patient ; jeton serveur limité à son centre."
     }
   ],
   "security": [
@@ -42,7 +46,7 @@
           "Dashboard"
         ],
         "summary": "Lister les patients autorisés",
-        "description": "Proposition non implémentée. Accès limité aux patients autorisés ; Cache-Control: no-store.",
+        "description": "Accès limité aux patients autorisés ; Cache-Control: no-store.",
         "parameters": [
           {
             "name": "cursor",
@@ -128,7 +132,7 @@
           "Dashboard"
         ],
         "summary": "Consulter un patient",
-        "description": "Proposition non implémentée. Accès limité aux patients autorisés ; Cache-Control: no-store.",
+        "description": "Accès limité aux patients autorisés ; Cache-Control: no-store.",
         "parameters": [
           {
             "name": "patient_id",
@@ -180,7 +184,7 @@
           "Dashboard"
         ],
         "summary": "Lister goals",
-        "description": "Proposition non implémentée. Accès limité aux patients autorisés ; Cache-Control: no-store.",
+        "description": "Accès limité aux patients autorisés ; Cache-Control: no-store.",
         "parameters": [
           {
             "name": "patient_id",
@@ -438,7 +442,7 @@
           "Dashboard"
         ],
         "summary": "Lister appointments",
-        "description": "Proposition non implémentée. Accès limité aux patients autorisés ; Cache-Control: no-store.",
+        "description": "Accès limité aux patients autorisés ; Cache-Control: no-store.",
         "parameters": [
           {
             "name": "patient_id",
@@ -716,7 +720,7 @@
           "Dashboard"
         ],
         "summary": "Lister observations",
-        "description": "Proposition non implémentée. Accès limité aux patients autorisés ; Cache-Control: no-store.",
+        "description": "Accès limité aux patients autorisés ; Cache-Control: no-store.",
         "parameters": [
           {
             "name": "patient_id",
@@ -1007,7 +1011,7 @@
           "Dashboard"
         ],
         "summary": "Lister journeys",
-        "description": "Proposition non implémentée. Accès limité aux patients autorisés ; Cache-Control: no-store.",
+        "description": "Accès limité aux patients autorisés ; Cache-Control: no-store.",
         "parameters": [
           {
             "name": "patient_id",
@@ -1114,7 +1118,7 @@
           "Dashboard"
         ],
         "summary": "Lire points",
-        "description": "Proposition non implémentée. Accès limité aux patients autorisés ; Cache-Control: no-store.",
+        "description": "Accès limité aux patients autorisés ; Cache-Control: no-store.",
         "parameters": [
           {
             "name": "journey_id",
@@ -1187,7 +1191,7 @@
           "Dashboard"
         ],
         "summary": "Lire events",
-        "description": "Proposition non implémentée. Accès limité aux patients autorisés ; Cache-Control: no-store.",
+        "description": "Accès limité aux patients autorisés ; Cache-Control: no-store.",
         "parameters": [
           {
             "name": "journey_id",
@@ -1260,7 +1264,7 @@
           "Dashboard"
         ],
         "summary": "Calculer les indicateurs de période",
-        "description": "Proposition non implémentée. Accès limité aux patients autorisés ; Cache-Control: no-store.",
+        "description": "Accès limité aux patients autorisés ; Cache-Control: no-store.",
         "parameters": [
           {
             "name": "patient_id",
@@ -1428,6 +1432,148 @@
           },
           "503": {
             "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/centres/{center_id}/context": {
+      "get": {
+        "operationId": "getCenterContext",
+        "tags": [
+          "Centres"
+        ],
+        "summary": "Lire le contexte du centre autorisé",
+        "description": "Bearer du rôle centres_service provisionné par CLI ; lecture limitée à son center_id. Aucun accès aux patients. Cache-Control: no-store. Même quota que l’API (1200 requêtes/minute par identité).",
+        "security": [
+          {
+            "LookiBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "center_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Contexte version 1.0 du centre autorisé.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CenterContext"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "center_id": "demo-centre",
+                  "name": "Centre de démonstration LOOKi",
+                  "updated_at": "2026-10-14T10:00:00Z",
+                  "places": [
+                    {
+                      "id": "entrance",
+                      "name": "Entrée",
+                      "description": "Entrée principale du centre"
+                    },
+                    {
+                      "id": "reception",
+                      "name": "Accueil",
+                      "description": "Comptoir d'accueil"
+                    },
+                    {
+                      "id": "corridor",
+                      "name": "Couloir",
+                      "description": "Couloir central"
+                    }
+                  ],
+                  "graph": {
+                    "nodes": [
+                      {
+                        "id": "entrance",
+                        "place_id": "entrance"
+                      },
+                      {
+                        "id": "reception",
+                        "place_id": "reception"
+                      },
+                      {
+                        "id": "corridor",
+                        "place_id": "corridor"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "from": "entrance",
+                        "to": "reception",
+                        "distance_m": 4.0,
+                        "accessible": true
+                      },
+                      {
+                        "from": "reception",
+                        "to": "corridor",
+                        "distance_m": 6.0,
+                        "accessible": true
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Jeton absent, invalide ou expiré.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Jeton autre que centres_service.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Centre absent ou inaccessible.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit atteinte.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Stockage indisponible.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       }
@@ -2144,6 +2290,16 @@
               "simulated",
               "unknown"
             ]
+          },
+          "vision_status": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "collecting",
+              "complete",
+              "purged",
+              "source_mismatch"
+            ]
           }
         },
         "required": [
@@ -2162,7 +2318,8 @@
           "requested_assistances",
           "emitted_alerts",
           "played_alerts",
-          "source_mode"
+          "source_mode",
+          "vision_status"
         ]
       },
       "Point": {
@@ -2226,7 +2383,9 @@
               "answer_persisted",
               "assistance_requested",
               "alert_playback",
-              "quality"
+              "quality",
+              "assistance_generation",
+              "assistance_playback"
             ]
           },
           "occurred_at": {
@@ -2285,6 +2444,31 @@
             ],
             "minLength": 1,
             "maxLength": 200
+          },
+          "generation_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "accepted",
+              "generating",
+              "completed",
+              "failed",
+              "cancelled",
+              "unavailable",
+              null
+            ]
+          },
+          "playback": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LioPlayback"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -2299,7 +2483,9 @@
           "simulated",
           "description",
           "distance_meters",
-          "distance_source"
+          "distance_source",
+          "generation_status",
+          "playback"
         ]
       },
       "Summary": {
@@ -2962,6 +3148,177 @@
           "new_records",
           "duplicate_records"
         ]
+      },
+      "LioPlayback": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequence",
+          "state",
+          "measurement",
+          "position_ms"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "enum": [
+              "playing",
+              "finished",
+              "interrupted"
+            ]
+          },
+          "measurement": {
+            "enum": [
+              "measured",
+              "estimated",
+              "unavailable"
+            ]
+          },
+          "position_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      },
+      "CenterEdge": {
+        "properties": {
+          "from": {
+            "title": "From",
+            "type": "string"
+          },
+          "to": {
+            "title": "To",
+            "type": "string"
+          },
+          "distance_m": {
+            "minimum": 0,
+            "title": "Distance M",
+            "type": "number"
+          },
+          "accessible": {
+            "default": true,
+            "title": "Accessible",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "distance_m"
+        ],
+        "title": "Edge",
+        "type": "object"
+      },
+      "CenterGraph": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/CenterNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/CenterEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          }
+        },
+        "required": [
+          "nodes",
+          "edges"
+        ],
+        "title": "Graph",
+        "type": "object"
+      },
+      "CenterNode": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "place_id": {
+            "title": "Place Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "place_id"
+        ],
+        "title": "Node",
+        "type": "object"
+      },
+      "CenterPlace": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Place",
+        "type": "object"
+      },
+      "CenterContext": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0"
+          },
+          "center_id": {
+            "title": "Center Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/CenterPlace"
+            },
+            "title": "Places",
+            "type": "array"
+          },
+          "graph": {
+            "$ref": "#/components/schemas/CenterGraph"
+          }
+        },
+        "required": [
+          "schema_version",
+          "center_id",
+          "name",
+          "updated_at",
+          "places",
+          "graph"
+        ],
+        "title": "CenterContext",
+        "type": "object"
       }
     },
     "responses": {
