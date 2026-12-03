@@ -111,6 +111,27 @@ def test_read_contract_and_health(client):
     assert client.get('/api/bootstrap').status_code==404
 
 
+def test_demo_seed_provides_gps_and_lio_without_duplicating_on_startup(client):
+    pid = stable('p024')
+    params = {'limit': 200, **bounds()}
+    journeys = client.get(f'/api/v1/dashboard/patients/{pid}/journeys', params=params).json()['data']
+    assert len(journeys) >= 120
+    journey = next(j for j in journeys if j['sync_status'] == 'complete')
+    path = f'/api/v1/dashboard/journeys/{journey["id"]}'
+    points = client.get(path + '/points', params={'limit': 30}).json()
+    assert points['page']['has_more']
+    assert [point['sequence'] for point in points['data']] == list(range(1, 31))
+    events = client.get(path + '/events').json()['data']
+    assert len(events) == journey['event_count']
+    admissions = {e['request_id'] for e in events if e['kind'] == 'assistance_requested'}
+    assert len(admissions) == journey['requested_assistances'] >= 2
+    assert all(e['simulated'] is True and e['request_id'] in admissions for e in events if e['kind'].startswith('assistance_'))
+    assert all(e['description'].startswith('« ') for e in events if e['kind'] == 'assistance_requested')
+
+    initialize()
+    assert client.get(f'/api/v1/dashboard/patients/{pid}/journeys', params=params).json()['data'] == journeys
+
+
 def test_auth_roles_and_patient_scope(client,clinical):
     pid,headers,_=clinical
     with TestClient(app) as anonymous:

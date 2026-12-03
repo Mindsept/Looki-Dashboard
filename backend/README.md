@@ -20,7 +20,7 @@ La base et l'API ne publient aucun port. Les volumes `looki_postgres` et `looki_
 
 Les migrations sont transactionnelles, versionnées et protégées par un verrou PostgreSQL. Leur checksum est vérifié au démarrage : modifier une migration déjà appliquée arrête le démarrage ; ajouter une nouvelle migration pour faire évoluer le schéma.
 
-Le seed ne s'exécute que sur une base vide en mode démo. Si l'ancien volume `looki_data` contient `looki.sqlite3`, ses dossiers sont importés en lecture seule avec UUID déterministes. Sinon, `seed.json` fournit 6 patients, 40 trajets, 18 rendez-vous et 12 observations fictifs, décalés à la date du premier lancement. Un redémarrage ne décale pas les dates et n'écrase aucune saisie. Les événements simulés du seed expliquent les compteurs, mais aucun GPS n'est inventé.
+Sur une base vide, le mode démo importe en lecture seule l’ancien `looki.sqlite3` s’il est disponible. Sinon, `seed.json` initialise les six dossiers fictifs, leurs séances et leurs observations. Une fois la démo initialisée, `looki/demo_journeys.py` ajoute un mois de trajets GPS synthétiques avec des demandes Lio, réponses d’exemple, lectures et alertes automatiques. Le lot est écrit en une transaction et son marqueur empêche une nouvelle insertion au redémarrage. Le même enrichissement s’applique aux volumes de démo déjà initialisés, en conservant la date de référence, les trajets et les saisies. Le générateur fonctionne hors ligne avec `LOOKI_DEMO_MODE=true`.
 
 ## Routes et conventions
 
@@ -43,6 +43,8 @@ Le seed ne s'exécute que sur une base vide en mode démo. Si l'ancien volume `l
 Les corps sont validés par le JSON Schema OpenAPI partagé dans `contracts/dashboard.openapi.json`. Les règles métier valident également les références patient, dates et états. Erreurs `application/problem+json`. `Idempotency-Key: <UUID>` est obligatoire pour une création : 201 à la création, 200 au retry exact, 409 si le contenu change. Pour PATCH : `If-Match: "1"`, nouvelle version et ETag ; 428 si absent, 412 si périmé. L'audit conserve les valeurs précédentes et l'auteur.
 
 Les listes temporelles exigent `from` inclusif et `to` exclusif, au maximum 31 dates locales. Les résumés exigent des minuits Europe/Paris, y compris aux changements d'heure. Collections `{data,page:{next_cursor,has_more}}`, limite 50 par défaut, 200 maximum. Le curseur signé référence un snapshot conservé 15 minutes, lié aux filtres, à l'identité et aux droits. Une arrivée tardive ne décale pas ses pages. Les snapshots expirés sont purgés lors d'une nouvelle lecture paginée.
+
+Les listes de trajets incluent les nombres d’événements et d’émissions enregistrés. Le navigateur charge les événements détaillés et les points GPS à l’ouverture du trajet.
 
 Les compteurs indisponibles restent `null`, les réponses persistées historiques ne deviennent pas des demandes acceptées. Une fin GPS ne prouve pas que tous les événements Vision sont reçus. Le watermark Vision et la couverture de toutes les sessions déterminent la complétude. Un historique incomplet, une quarantaine ou une provenance inconnue conserve le compteur concerné à `null`.
 

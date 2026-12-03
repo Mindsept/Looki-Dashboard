@@ -2919,4 +2919,5 @@
 .form-error { color:#9c3838; }
 .refresh-data { display:block; margin:0 0 16px auto; }
 .patient-trace-map { height:280px; width:100%; border-radius:10px; background:#edf3f0; }
+.patient-trace-preview { display:block; width:100%; height:auto; border-radius:10px; }
 .goal-row > .text-link { margin-left:auto; flex-shrink:0; }

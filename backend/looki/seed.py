@@ -8,11 +8,23 @@ from uuid import NAMESPACE_URL, uuid5
 from psycopg.types.json import Jsonb
 from .auth import demo_enabled
 from .db import ROOT, connect, now, plain, set_setting, setting
+from .demo_journeys import seed_demo_journeys
 from .validation import instant
 
 
 def stable(value):
     return uuid5(NAMESPACE_URL, f'https://looki.local/demo/{value}')
+
+
+def enrich_demo(db):
+    if setting(db, 'demo_journeys_seeded_v1'):
+        return
+    patients = db.execute("""SELECT p.id FROM patients p JOIN patient_grants g ON g.patient_id=p.id
+        WHERE g.principal_id=%s AND p.center_id='demo-centre' AND p.source_mode='simulated' ORDER BY p.label,p.id""",
+        (stable('professional'),)).fetchall()
+    if patients:
+        seed_demo_journeys(db, [row['id'] for row in patients], instant(setting(db, 'demo_reference_date')))
+        set_setting(db, 'demo_journeys_seeded_v1', True)
 
 
 def initialize():
@@ -23,7 +35,10 @@ def initialize():
         if demo_enabled() and not db.execute("SELECT 1 FROM center_contexts WHERE center_id='demo-centre'").fetchone():
             from .centres import import_context
             import_context(db, json.loads((ROOT / 'contracts/vision/center-context.example.json').read_text(encoding='utf-8')))
-        if not demo_enabled() or setting(db, 'demo_seeded'):
+        if not demo_enabled():
+            return
+        if setting(db, 'demo_seeded'):
+            enrich_demo(db)
             return
         # Import the old named volume read-only when available. Never reset an existing database.
         if db.execute('SELECT id FROM patients LIMIT 1').fetchone():
@@ -86,3 +101,4 @@ def initialize():
                  o['humanHelp'],o['difficulty'],o['confidence'],o['patientFeedback'],o['clinicianNote'],author))
         set_setting(db,'demo_seeded',True)
         set_setting(db,'demo_reference_date',plain(date(seed['referenceDate'])))
+        enrich_demo(db)

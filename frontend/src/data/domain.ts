@@ -4,11 +4,10 @@ export type Category = 'obstacle' | 'entrance' | 'landmark' | 'other'
 export type GoalStatus = 'todo' | 'progress' | 'achieved'
 export interface Goal { id: string; title: string; status: GoalStatus; observation: string; version: number; priority: number }
 export interface Patient { id: string; label: string; initials: string; status: 'active'|'review'; reviewAction?: string; goals: Goal[] }
-export interface JourneyEvent { id: string; category: Category; offsetMinutes: number; description: string; voice: string; position?: string; kind: string; simulated: boolean|null }
 export interface Journey {
   id: string; patientId: string; date: string; context: Context; routeId: string|null; routeName: string;
   environment: 'familiar'|'new'|'unknown'; durationMinutes: number|null; distanceKm: number|null;
-  automaticAssistances: number|null; requestedAssistances: number|null; events: JourneyEvent[]; location: string;
+  automaticAssistances: number|null; requestedAssistances: number|null; eventCount: number; alertEventCount: number; location: string;
   syncStatus: 'complete'|'partial'|'unknown'; sourceMode: 'real'|'simulated'|'unknown'
   syncIssue?: string
 }
@@ -47,7 +46,7 @@ export function within(value: string,from: string,to: string) { const date=Date.
 export function sumKnown(values: (number|null)[]) { return values.some(v=>v===null) ? null : values.reduce<number>((a,v)=>a+(v??0),0) }
 export function getMetrics(records: Journey[]) {
   return { journeys:records.length,distanceKm:sumKnown(records.map(j=>j.distanceKm)),
-    durationMinutes:sumKnown(records.map(j=>j.durationMinutes)),events:records.reduce((n,j)=>n+j.events.length,0),
+    durationMinutes:sumKnown(records.map(j=>j.durationMinutes)),events:records.reduce((n,j)=>n+j.eventCount,0),
     automaticAssistances:sumKnown(records.map(j=>j.automaticAssistances)),requestedAssistances:sumKnown(records.map(j=>j.requestedAssistances)) }
 }
 export function getHabitMetrics(records: Journey[],days=30) {
@@ -79,9 +78,8 @@ export function getRequestedAssistanceTrend(records: Journey[],days: number,refe
   return bins
 }
 export function getCategoryDistribution(records:Journey[]) {
-  const counts=new Map<Category,number>()
-  for(const j of records)for(const e of j.events)if(e.kind==='alert_emitted')counts.set(e.category,(counts.get(e.category)??0)+1)
-  return (Object.keys(categoryLabels) as Category[]).map(category=>({category,label:categoryLabels[category],count:counts.get(category)??0}))
+  const obstacles=records.reduce((total,j)=>total+j.alertEventCount,0)
+  return (Object.keys(categoryLabels) as Category[]).map(category=>({category,label:categoryLabels[category],count:category==='obstacle'?obstacles:0}))
 }
 export function createSelectors(data:DataSet,reference:Date) {
   const getPatient=(id:string)=>data.patients.find(p=>p.id===id)

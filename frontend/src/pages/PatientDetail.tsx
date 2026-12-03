@@ -1,8 +1,9 @@
-import { eventLabels } from '../data/api'
+import { allPages, eventLabels } from '../data/api'
+import type { ActivityEvent } from '../data/api-types'
 import { ClinicalActions, EditGoal, EditObservation } from '../components/ClinicalForms'
 import { PatientTraceMap } from '../components/PatientTraceMap'
 import { useLooki, usePatientSummary } from '../data/store'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -10,7 +11,6 @@ import {
   ChevronDown,
   ChevronRight,
   Clock3,
-  DoorOpen,
   Info,
   MapPin,
   MessageCircle,
@@ -36,12 +36,15 @@ import {
   StatusBadge,
 } from '../components/ui'
 
-const eventIcons = {
-  obstacle: Triangle,
-  entrance: DoorOpen,
-  landmark: MapPin,
-  other: Waypoints,
+const generationLabels = {
+  accepted: 'Demande admise',
+  generating: 'Réponse en cours de génération',
+  completed: 'Réponse générée',
+  failed: 'Génération échouée',
+  cancelled: 'Génération annulée',
+  unavailable: 'Scène indisponible',
 }
+const playbackLabels = { playing: 'Lecture démarrée', finished: 'Lecture terminée', interrupted: 'Lecture interrompue' }
 
 function ObservationSummary({
   observation,
@@ -98,6 +101,16 @@ function JourneyDetails({
   journey: Journey
   onClose: () => void
 }) {
+  const [events, setEvents] = useState<ActivityEvent[] | null>(null)
+  const [eventsError, setEventsError] = useState('')
+  useEffect(() => {
+    const controller = new AbortController()
+    allPages<ActivityEvent>(`/api/v1/dashboard/journeys/${journey.id}/events`, {}, controller.signal)
+      .then(items => setEvents(items.toSorted((a, b) => Date.parse(a.occurred_at) - Date.parse(b.occurred_at))))
+      .catch((error: Error) => { if (!controller.signal.aborted) setEventsError(error.message) })
+    return () => controller.abort()
+  }, [journey.id])
+
   return (
     <Drawer
       title="Détail du déplacement"
@@ -123,7 +136,7 @@ function JourneyDetails({
         </div>
         <div>
           <span>Événements</span>
-          <strong>{journey.events.length}</strong>
+          <strong>{events?.length ?? journey.eventCount}</strong>
         </div>
       </div>
       <section className="drawer-section">
@@ -143,19 +156,22 @@ function JourneyDetails({
         </div>
         {journey.syncIssue && <p className="muted drawer-section-description" role="status">{journey.syncIssue}</p>}
       </section>
-      <PatientTraceMap key={journey.id} journeyId={journey.id} />
+      <PatientTraceMap journeyId={journey.id} simulated={journey.sourceMode === 'simulated'} />
       <section className="drawer-section">
         <h3>Chronologie du trajet</h3>
         <p className="muted drawer-section-description">
           Les situations enregistrées, dans l’ordre du déplacement.
         </p>
-        {journey.events.length ? (
+        {eventsError ? <p role="alert">{eventsError}</p> : events === null ? (
+          <p role="status">Chargement de la chronologie…</p>
+        ) : events.length ? (
           <ol className="journey-timeline">
-            {journey.events.map((event) => {
-              const EventIcon = eventIcons[event.category]
-              const eventTime = new Date(
-                new Date(journey.date).getTime() + event.offsetMinutes * 60_000,
-              )
+            {events.map((event) => {
+              const isAlert = event.kind === 'alert_emitted'
+              const EventIcon = isAlert ? Triangle : event.request_id ? MessageCircle : Waypoints
+              const label = event.playback ? playbackLabels[event.playback.state]
+                : event.generation_status ? generationLabels[event.generation_status]
+                : isAlert ? categoryLabels.obstacle : eventLabels[event.kind]
               return (
                 <li className="timeline-event" key={event.id}>
                   <span className="timeline-icon">
@@ -163,25 +179,19 @@ function JourneyDetails({
                   </span>
                   <div className="timeline-content">
                     <div className="timeline-event-heading">
-                      <strong>{event.kind === 'alert_emitted' ? categoryLabels[event.category] : eventLabels[event.kind as keyof typeof eventLabels]}{event.simulated === true ? ' · simulé' : event.simulated === null ? ' · source inconnue' : ''}</strong>
-                      <time dateTime={eventTime.toISOString()}>
-                        {formatDate(eventTime, {
+                      <strong>{label}{event.simulated === true ? ' · simulé' : event.simulated === null ? ' · source inconnue' : ''}</strong>
+                      <time dateTime={event.occurred_at}>
+                        {formatDate(event.occurred_at, {
                           hour: '2-digit',
                           minute: '2-digit',
                         })}
                       </time>
                     </div>
-                    <p>{event.description}</p>
-                    <div className="voice-indication">
+                    {event.description && <p>{event.description}</p>}
+                    {isAlert && <div className="voice-indication">
                       <Volume2 size={14} aria-hidden="true" />
-                      <span>{event.kind === 'alert_emitted' ? 'Émission enregistrée · lecture non déduite' : 'Fait enregistré par le backend'}</span>
-                    </div>
-                    {event.position && (
-                      <span className="event-position">
-                        <MapPin size={12} aria-hidden="true" />
-                        Position approximative : {event.position}
-                      </span>
-                    )}
+                      <span>Émission enregistrée · lecture non déduite</span>
+                    </div>}
                   </div>
                 </li>
               )
@@ -672,7 +682,7 @@ export default function PatientDetail() {
                           {formatNumber(journey.distanceKm)}
                           <span className="table-unit"> km</span>
                         </td>
-                        <td>{journey.events.length}</td>
+                        <td>{journey.eventCount}</td>
                         <td>{formatNumber(journey.requestedAssistances)}</td>
                         <td>{formatNumber(journey.automaticAssistances)}</td>
                         <td>
@@ -715,6 +725,7 @@ export default function PatientDetail() {
 
       {selectedJourney && (
         <JourneyDetails
+          key={selectedJourney.id}
           journey={selectedJourney}
           onClose={() => setSelectedJourney(null)}
         />
