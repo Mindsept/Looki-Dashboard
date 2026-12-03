@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Glasses,
   LayoutDashboard,
+  MessageSquareText,
   ShieldCheck,
   Users,
 } from 'lucide-react'
@@ -17,6 +18,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Patients = lazy(() => import('./pages/Patients'))
 const PatientDetail = lazy(() => import('./pages/PatientDetail'))
 const Sessions = lazy(() => import('./pages/Sessions'))
+const Assistant = lazy(() => import('./pages/Assistant'))
 
 function App() {
   const { patients, referenceDate, ready, error, refresh, account, refreshing } = useLooki()
@@ -26,7 +28,7 @@ function App() {
     ? 'Patients'
     : location.pathname.startsWith('/seances')
       ? 'Séances'
-      : 'Tableau de bord'
+      : location.pathname.startsWith('/assistant') ? 'Assistant' : 'Tableau de bord'
   useEffect(() => {
     document.title = `${section} | LOOKi Professionnels`
     document.getElementById('main-content')?.focus({ preventScroll: true })
@@ -68,6 +70,10 @@ function App() {
           <NavLink to="/seances">
             <CalendarDays size={19} strokeWidth={1.7} aria-hidden="true" />
             <span>Séances</span>
+          </NavLink>
+          <NavLink to="/assistant">
+            <MessageSquareText size={19} strokeWidth={1.7} aria-hidden="true" />
+            <span>Assistant</span>
           </NavLink>
         </nav>
         <div className="sidebar-bottom">
@@ -135,6 +141,7 @@ function App() {
               <Route path="/patients" element={<Patients />} />
               <Route path="/patients/:id" element={<PatientDetail />} />
               <Route path="/seances" element={<Sessions />} />
+              <Route path="/assistant" element={<Assistant />} />
               <Route
                 path="*"
                 element={

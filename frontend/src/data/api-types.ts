@@ -34,3 +34,7 @@ export type CenterGraph = { "nodes": (CenterNode)[]; "edges": (CenterEdge)[] }
 export type CenterNode = { "id": string; "place_id": string }
 export type CenterPlace = { "id": string; "name": string; "description"?: string }
 export type CenterContext = { "schema_version": "1.0"; "center_id": string; "name": string; "updated_at": string; "places": (CenterPlace)[]; "graph": CenterGraph }
+export type AssistantConfig = { "available": boolean; "reason": string | null; "demo": boolean; "default_model": "gpt-6.2-sol" | "gpt-6-luna"; "models": ({ "id": "gpt-6.2-sol" | "gpt-6-luna"; "label": string })[] }
+export type AssistantQuestion = { "model": "gpt-6.2-sol" | "gpt-6-luna"; "question": string; "patient_id"?: string | null; "history"?: ({ "role": "user" | "assistant"; "content": string })[] }
+export type AssistantChart = { "kind": "bar" | "line"; "title": string; "series": ({ "key": string; "label": string; "unit": string })[]; "rows": ({ "label": string; "values": (number | null)[] })[]; "period": null | { "from": string; "to": string }; "truncated": boolean }
+export type AssistantAnswer = { "model": "gpt-6.2-sol" | "gpt-6-luna"; "answer": string; "sources": ({ "label": string; "path": string })[]; "chart": null | AssistantChart; "facts": ({ "label": string; "value": number | null; "unit": string })[] }

@@ -7,6 +7,10 @@ EVENT_FIELDS = "id,kind,occurred_at,received_at,source_instance_id,source_event_
 
 
 def journeys(db, patient_id, start, end, context=None):
+    return journeys_for(db, [patient_id], start, end, context)
+
+
+def journeys_for(db, patient_ids, start, end, context=None):
     records = db.execute('''SELECT j.*,r.name AS route_name,
         ARRAY(SELECT coalesce(c.history_status,'unknown') FROM journey_sessions s JOIN assignments a ON a.vision_session_id=s.vision_session_id
             LEFT JOIN checkpoints c ON c.source_instance_id=a.source_instance_id AND c.vision_session_id=a.vision_session_id WHERE s.journey_id=j.id) AS vision_states,
@@ -22,8 +26,8 @@ def journeys(db, patient_id, start, end, context=None):
             FILTER (WHERE e.kind='alert_playback' AND e.payload->>'state'='completed') AS played
         FROM activity_events e WHERE e.journey_id=j.id
       ) events
-      WHERE j.patient_id=%s AND j.started_at>=%s AND j.started_at<%s AND j.started_at<=now()
-        AND (%s::text IS NULL OR j.context=%s) ORDER BY j.started_at DESC,j.id DESC''', (patient_id,start,end,context,context)).fetchall()
+      WHERE j.patient_id=ANY(%s::uuid[]) AND j.started_at>=%s AND j.started_at<%s AND j.started_at<=now()
+        AND (%s::text IS NULL OR j.context=%s) ORDER BY j.started_at DESC,j.id DESC''', (patient_ids,start,end,context,context)).fetchall()
     result = []
     for j in records:
         complete = j['ended_at'] is not None and j['last_point_sequence'] is not None and j['point_count']==j['last_point_sequence']

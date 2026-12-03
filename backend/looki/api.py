@@ -181,6 +181,19 @@ def center_context(center_id: str, request: Request):
         return response(read_context(db, auth.identity(db, request), center_id))
 
 
+@app.get('/api/v1/dashboard/assistant/config')
+def assistant_config(request: Request):
+    from .assistant import configuration
+    return response(configuration(request))
+
+
+@app.post('/api/v1/dashboard/assistant/ask')
+async def assistant_ask(request: Request):
+    from .assistant import ask
+    body = await body_json(request)
+    return response(await run_in_threadpool(ask, request, body))
+
+
 def clinical_write(db, actor, patient_id, collection, request, body, resource_id=None):
     auth.patient(db,actor,patient_id,write=True)
     schema=COLLECTIONS[collection]
