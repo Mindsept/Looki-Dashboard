@@ -5,12 +5,12 @@ export interface Account { id:string;name:string;role:'clinician'|'reader';cente
 export class ApiError extends Error { status:number;code:string;constructor(status:number,code:string,message:string){super(message);this.status=status;this.code=code} }
 let activeRequests=0
 const requestQueue:Array<()=>void>=[]
-export async function api<T>(path:string,options:RequestInit={}) : Promise<T> {
+export async function api<T>(path:string,options:RequestInit={},timeoutMs=10000) : Promise<T> {
   // Bound work across all patients, and start the timeout after leaving the browser queue.
   await new Promise<void>(resolve=>{const start=()=>{activeRequests++;resolve()};if(activeRequests<4)start();else requestQueue.push(start)})
   try {
   options.signal?.throwIfAborted()
-  const timeout=AbortSignal.timeout(10000)
+  const timeout=AbortSignal.timeout(timeoutMs)
   const response=await fetch(path,{...options,cache:'no-store',credentials:'same-origin',
     signal:options.signal?AbortSignal.any([options.signal,timeout]):timeout,
     headers:{'Content-Type':'application/json','X-Looki-CSRF':'1',...options.headers}})

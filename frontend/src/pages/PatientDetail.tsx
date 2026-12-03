@@ -20,7 +20,7 @@ import {
   Volume2,
   Waypoints,
 } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { categoryLabels, contextLabels, formatDate, formatNumber, getCategoryDistribution, getMetrics, goalStatusLabels, type Context, type Journey } from '../data/domain'
 import { confidenceLabels, difficultyLabels, getHabitMetrics, getRequestedAssistanceTrend, getRouteComparisons, humanHelpLabels, type FunctionalObservation } from '../data/domain'
 import { AssistanceChart, EventDistribution } from '../components/Charts'
@@ -216,12 +216,19 @@ export default function PatientDetail() {
   const { getPatient, getPatientJourneys, getPreparation, relativeDate, getFunctionalHistory, referenceDate } = useLooki()
 
   const { id = '' } = useParams()
+  const { hash } = useLocation()
   const [period, setPeriod] = useState<'7' | '30'>('30')
   const [context, setContext] = useState<'all' | Context>('all')
   const [selectedJourney, setSelectedJourney] = useState<Journey | null>(null)
   const [preparing, setPreparing] = useState(false)
   const serverSummary = usePatientSummary(id, Number(period), context)
   const patient = getPatient(id)
+  const hasPatient = !!patient
+  useEffect(() => {
+    if (!hasPatient || !['#journey-map-title', '#objectifs', '#autonomie'].includes(hash)) return
+    const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' }))
+    return () => cancelAnimationFrame(frame)
+  }, [hasPatient, id, hash])
   const filteredJourneys = useMemo(
     () => getPatientJourneys(id, Number(period), context),
     [id, period, context, getPatientJourneys],
@@ -290,14 +297,20 @@ export default function PatientDetail() {
         title={patient.label}
         description="Suivez les objectifs du quotidien et les observations de séance pour préparer l’accompagnement."
         action={
-          <button
+          <div className="patient-heading-actions">
+            <Link to={`/assistant?patient=${id}`} className="button button-secondary">
+              <MessageCircle size={17} aria-hidden="true" />
+              Interroger ce dossier
+            </Link>
+            <button
             type="button"
             className="button button-primary"
             onClick={() => setPreparing(true)}
           >
             <CalendarDays size={17} aria-hidden="true" />
             Préparer la séance
-          </button>
+            </button>
+          </div>
         }
       />
       <div className="patient-status-line">
@@ -362,6 +375,7 @@ export default function PatientDetail() {
       </div>
 
       <Panel
+        id="objectifs"
         title="Objectifs de rééducation"
         description="Objectifs du quotidien définis et suivis manuellement par le soignant."
         action={<Target size={20} className="muted" aria-hidden="true" />}
@@ -384,6 +398,7 @@ export default function PatientDetail() {
       </Panel>
 
       <Panel
+        id="autonomie"
         title="Autonomie et confiance"
         description={`Observations de séance sur les ${period} derniers jours, indépendantes du filtre de contexte.`}
         className="functional-panel"

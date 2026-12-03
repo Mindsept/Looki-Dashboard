@@ -51,6 +51,22 @@ Sans clé, un état de configuration remplace la carte. Le point A peut être ch
 
 L’interface est en français, responsive et utilisable au clavier. Les panneaux retiennent le focus, se ferment avec Échap et rendent le focus au bouton d’ouverture. Les tableaux peuvent défiler horizontalement sur mobile. Les graphiques proposent également un tableau de données accessible.
 
+## Assistant OpenAI
+
+L’écran **Assistant** répond sur les dossiers accessibles et peut afficher un graphique en barres ou en courbe, avec les chiffres calculés par PostgreSQL et les liens vers les écrans source. Le sélecteur propose GPT‑6.2 Sol et GPT‑6 Luna. Depuis un dossier, **Interroger ce dossier** présélectionne le patient.
+
+Renseigner `OPENAI_API_KEY` dans `backend/.env.local`, ignoré par Git, puis relancer le backend et le frontend pour appliquer la configuration :
+
+```sh
+docker compose up -d --force-recreate backend frontend
+```
+
+Le backend appelle l’API Responses. La clé reste côté serveur. Les réponses et l’historique de la conversation restent dans la page et ne sont pas enregistrés par LOOKi. Le projet OpenAI doit avoir accès au modèle choisi.
+
+Exemples : « Fais un graphique des trajets et des séances terminées par semaine », « Compare les demandes Lio, réponses générées et lectures terminées par patient », « Quels objectifs restent à travailler et où puis-je les retrouver ? ». Les graphiques temporels couvrent jusqu’à 31 jours.
+
+Le service est disponible pour les données fictives par défaut. Pour des données de suivi réelles, l’opérateur peut activer `LOOKI_ASSISTANT_ALLOW_REAL_DATA=true` après validation par le centre. Le modèle reçoit la question, des alias et les données de suivi sélectionnées, sans coordonnées GPS, identifiants internes, noms patients ni notes cliniques ajoutés par le backend. Les permissions du dashboard s’appliquent aux données et aux liens.
+
 ## Données et limites
 
 En mode démo, PostgreSQL charge six patients, leurs séances et leurs observations fictives, puis plus de 700 déplacements sur les 31 jours affichés. Chaque nouveau trajet comprend une trace GPS synthétique et plusieurs demandes Lio, avec des exemples de réponses, d’échecs, de lectures terminées et de lectures interrompues. Ouvrir un trajet depuis le dossier patient pour voir la trace et les événements. Le tracé reste visible sans clé Google Maps.

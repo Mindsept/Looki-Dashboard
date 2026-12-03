@@ -28,12 +28,14 @@ export function PageHeading({
 }
 
 export function Panel({
+  id,
   title,
   description,
   action,
   className = '',
   children,
 }: {
+  id?: string
   title?: string
   description?: string
   action?: ReactNode
@@ -41,7 +43,7 @@ export function Panel({
   children: ReactNode
 }) {
   return (
-    <section className={`panel ${className}`}>
+    <section id={id} className={`panel ${className}`}>
       {(title || action) && (
         <div className="panel-header">
           <div>
