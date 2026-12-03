@@ -53,7 +53,9 @@ L’interface est en français, responsive et utilisable au clavier. Les panneau
 
 ## Données et limites
 
-Au premier démarrage en mode démo, PostgreSQL reçoit 6 patients, 40 déplacements, 18 séances et 12 observations fictifs. Les dates sont décalées à ce premier lancement et ne changent plus au redémarrage. Les anciennes données SQLite du volume Docker sont reprises si présentes, sans toucher à l'original. Les données ne sont plus embarquées comme secours dans le navigateur : une panne API affiche une erreur.
+En mode démo, PostgreSQL charge six patients, leurs séances et leurs observations fictives, puis plus de 700 déplacements sur les 31 jours affichés. Chaque nouveau trajet comprend une trace GPS synthétique et plusieurs demandes Lio, avec des exemples de réponses, d’échecs, de lectures terminées et de lectures interrompues. Ouvrir un trajet depuis le dossier patient pour voir la trace et les événements. Le tracé reste visible sans clé Google Maps.
+
+Sur un ancien volume de démo, `docker compose up --build` ajoute ce lot une seule fois à la période de référence de la démo et conserve les saisies. Les dates restent stables aux redémarrages. Les anciennes données SQLite sont reprises en lecture seule lorsque le volume PostgreSQL est vide. En cas de panne API, le navigateur affiche une erreur.
 
 Les modules `demo.ts` et `rehabilitation.ts` servent uniquement au seed et à ses tests. Les vues utilisent le client API, les agrégats serveur et les écritures persistées. Les demandes volontaires et alertes automatiques restent distinctes ; une donnée inconnue ne devient pas zéro.
 
@@ -61,7 +63,7 @@ Le mois glissant couvre 30 jours ; le graphique hebdomadaire couvre quatre tranc
 
 L’autonomie est documentée par les observations du soignant sur une activité définie, avec l’aide humaine nécessaire. La difficulté et la confiance reflètent un retour fictif du patient recueilli en séance. Ces appréciations descriptives ne sont pas des échelles cliniques validées. Aucune progression clinique n’est déduite des compteurs des lunettes.
 
-Les habitudes concernent les trajets en vie quotidienne : jours actifs, durée, fréquence et environnements renseignés comme familiers ou nouveaux. Une fréquence de sortie plus élevée ne prouve pas un gain d’autonomie. Les comparaisons regroupent un même parcours et un même contexte ; elles montrent les demandes volontaires moyennes par trajet entre la moitié ancienne et la moitié récente des enregistrements, avec leurs effectifs. Elles restent des éléments de discussion, sans conclusion clinique automatique. Les trajets patients fictifs n’ont pas de coordonnées GPS et ne sont donc pas dessinés sur la carte Google.
+Les habitudes concernent les trajets en vie quotidienne : jours actifs, durée, fréquence et environnements renseignés comme familiers ou nouveaux. Une fréquence de sortie plus élevée ne prouve pas un gain d’autonomie. Les comparaisons regroupent un même parcours et un même contexte ; elles montrent les demandes volontaires moyennes par trajet entre la moitié ancienne et la moitié récente des enregistrements, avec leurs effectifs. Elles restent des éléments de discussion, sans conclusion clinique automatique. Les traces synthétiques et les itinéraires d’exemple calculés par Google sont présentés séparément.
 
 Les obstacles sont des événements détectés. Leur nombre ne mesure ni des collisions ni des collisions évitées. Ce choix de conception place les activités quotidiennes et l’indépendance au premier plan, en cohérence avec les objectifs généraux de réadaptation décrits par le [National Eye Institute](https://www.nei.nih.gov/eye-health-information/vision-rehabilitation).
 

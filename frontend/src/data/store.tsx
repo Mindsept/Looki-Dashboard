@@ -19,8 +19,7 @@ async function loadPatient(patient:Api.Patient,reference:Date,signal:AbortSignal
     allPages<Api.Appointment>(base+'/appointments',future,signal),allPages<Api.Observation>(base+'/observations',range,signal),
     allPages<Api.Journey>(base+'/journeys',range,signal),api<Api.Summary>(base+'/summary?'+new URLSearchParams(dateRange(reference,30)),{signal}),
   ])
-  const records=await mapLimited(journeys,async j=>journeyView(j,await allPages<Api.ActivityEvent>(`/api/v1/dashboard/journeys/${j.id}/events`,{},signal)))
-  return { patient:patientView(patient,goals),sessions:[...appointments,...planned].map(sessionView),observations:observations.map(observationView),journeys:records,summary }
+  return { patient:patientView(patient,goals),sessions:[...appointments,...planned].map(sessionView),observations:observations.map(observationView),journeys:journeys.map(journeyView),summary }
 }
 async function load(signal:AbortSignal) {
   const health=await api<{demo:boolean}>('/api/health',{signal})

@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "LOOKi — Dashboard et collecte",
-    "version": "0.2.0",
-    "description": "Contrat maintenu dans Mindsept/Looki-Dashboard. Version 0.2 : suivi des événements Lio et de la complétude Vision, contexte de centre version 1.0. Contrats sources, révisions et synchronisation documentés dans backend/contracts/.",
+    "version": "0.3.0",
+    "description": "Contrat maintenu dans Mindsept/Looki-Dashboard. Suivi Lio, complétude Vision et contexte de centre 1.0. La version 0.3 ajoute les compteurs d’événements aux trajets. Les contrats sources et leur synchronisation sont documentés dans backend/contracts/.",
     "contact": {
       "name": "Équipe LOOKi",
       "url": "https://github.com/Mindsept/Looki---Documentation"
@@ -2283,6 +2283,16 @@
             ],
             "minimum": 0
           },
+          "event_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Nombre d’événements enregistrés dans la chronologie."
+          },
+          "alert_event_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Nombre d’émissions enregistrées, toutes provenances confondues."
+          },
           "source_mode": {
             "type": "string",
             "enum": [
@@ -2318,6 +2328,8 @@
           "requested_assistances",
           "emitted_alerts",
           "played_alerts",
+          "event_count",
+          "alert_event_count",
           "source_mode",
           "vision_status"
         ]

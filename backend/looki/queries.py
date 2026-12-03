@@ -11,11 +11,17 @@ def journeys(db, patient_id, start, end, context=None):
         ARRAY(SELECT coalesce(c.history_status,'unknown') FROM journey_sessions s JOIN assignments a ON a.vision_session_id=s.vision_session_id
             LEFT JOIN checkpoints c ON c.source_instance_id=a.source_instance_id AND c.vision_session_id=a.vision_session_id WHERE s.journey_id=j.id) AS vision_states,
         (SELECT count(*) FROM points p WHERE p.journey_id=j.id) AS point_count,
-        (SELECT count(*) FROM activity_events e WHERE e.journey_id=j.id AND e.kind='assistance_requested' AND e.simulated IS NOT DISTINCT FROM (j.source_mode='simulated')) AS requests,
-        (SELECT count(*) FROM activity_events e WHERE e.journey_id=j.id AND e.kind='alert_emitted' AND e.simulated IS NOT DISTINCT FROM (j.source_mode='simulated')) AS alerts,
-        (SELECT count(DISTINCT (e.vision_session_id,e.payload->>'source_event_id')) FROM activity_events e
-            WHERE e.journey_id=j.id AND e.kind='alert_playback' AND e.payload->>'state'='completed') AS played
+        events.*
       FROM journeys j LEFT JOIN routes r ON r.id=j.route_id
+      CROSS JOIN LATERAL (
+        SELECT count(*) AS event_count,
+          count(*) FILTER (WHERE e.kind='alert_emitted') AS alert_event_count,
+          count(*) FILTER (WHERE e.kind='assistance_requested' AND e.simulated IS NOT DISTINCT FROM (j.source_mode='simulated')) AS requests,
+          count(*) FILTER (WHERE e.kind='alert_emitted' AND e.simulated IS NOT DISTINCT FROM (j.source_mode='simulated')) AS alerts,
+          count(DISTINCT (e.vision_session_id,e.payload->>'source_event_id'))
+            FILTER (WHERE e.kind='alert_playback' AND e.payload->>'state'='completed') AS played
+        FROM activity_events e WHERE e.journey_id=j.id
+      ) events
       WHERE j.patient_id=%s AND j.started_at>=%s AND j.started_at<%s AND j.started_at<=now()
         AND (%s::text IS NULL OR j.context=%s) ORDER BY j.started_at DESC,j.id DESC''', (patient_id,start,end,context,context)).fetchall()
     result = []
@@ -26,7 +32,7 @@ def journeys(db, patient_id, start, end, context=None):
             sync = 'unknown'
         result.append({
             **{key:j[key] for key in ('id','patient_id','started_at','ended_at','context','route_id','route_name','environment',
-                'active_duration_seconds','distance_meters','distance_method','source_mode')},
+                'active_duration_seconds','distance_meters','distance_method','source_mode','event_count','alert_event_count')},
             'sync_status':sync,
             'vision_status': 'purged' if 'purged' in j['vision_states'] else 'source_mismatch' if 'source_mismatch' in j['vision_states'] else
                 'complete' if j['vision_complete'] and j['requests_complete'] else 'unknown' if not j['vision_states'] or 'unknown' in j['vision_states'] else 'collecting',
